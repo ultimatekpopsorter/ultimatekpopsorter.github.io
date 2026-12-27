@@ -15,8 +15,8 @@
 </head>
 <body>
 
-  <h2>K-Pop Bias / Song Sorter</h2>
-  <p> hi chat idk how to code so this is gonna take a while </p>
+  <h2>ULTIMATE KPOP SORTER</h2>
+  <p> hi chat idk how to code so this is gonna take a while. i need to learn how to add a FACKING undo button </p>
   <p id="progress">Battle #1</p>
 
   <div id="sorter-box">
@@ -47,6 +47,7 @@
       "Chanyeol (EXO)",
       "Chen (EXO)",
       "D.O. (EXO)",
+      "Kai (EXO)",
       "Lay (EXO)",
       "Suho (EXO)",
       "Sehun (EXO)",
@@ -68,6 +69,15 @@
       "Yangyang (NCT)",
       "Chenle (NCT)",
       "Jisung (NCT)",
+      "Irene (Red Velvet)",
+      "Seulgi (Red Velvet)",
+      "Wendy (Red Velvet)",
+      "Joy (Red Velvet)",
+      "Yeri (Red Velvet)",
+      "Shotaro (Riize)",
+      "Sungchan (Riize)",
+      "Winwin",
+      "Xnghan",
       
       
       
