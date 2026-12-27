@@ -39,8 +39,9 @@
   <script>
     // EDIT YOUR LIST HERE:
     const items = [
-     "<img src=\"https://i.pinimg.com/736x/f9/3e/f4/f93ef4d5616fbaad8bc11d7974157a2c.jpg\">Giselle",
-      "Winter (aespa)","
+      "Winter (aespa)",
+      "Karina (aespa)",
+      "Giselle (aespa)",
       "Ningning (aespa)",
       "Baekhyun (EXO)",
       "Chanyeol (EXO)",
