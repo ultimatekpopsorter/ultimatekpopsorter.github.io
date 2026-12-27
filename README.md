@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>K-Pop Sorter</title>
   <style>
+    <body style="background-colour: ##7afacd;">
     body { font-family: sans-serif; text-align: center; max-width: 600px; margin: 40px auto; }
     .battle { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
     button { padding: 20px 30px; font-size: 18px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; }
