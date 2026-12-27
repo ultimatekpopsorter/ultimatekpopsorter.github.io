@@ -16,6 +16,7 @@
 <body>
 
   <h2>K-Pop Bias / Song Sorter</h2>
+  <p> hi chat idk how to code so this is gonna take a while </p>
   <p id="progress">Battle #1</p>
 
   <div id="sorter-box">
