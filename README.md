@@ -7,7 +7,7 @@
     body { font-family: sans-serif; text-align: center; max-width: 600px; margin: 40px auto; }
     .battle { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
     button { padding: 20px 30px; font-size: 18px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; }
-    button:hover { background-colour: #f0f0f0; }
+    button:hover { background-colour: #ff0002; }
     .mid-btns button { padding: 10px 15px; font-size: 14px; }
     table { width: 100%; border-collapse: collapse; margin-top: 20px; }
     th, td { border: 1px solid #ddd; padding: 8px; }
@@ -38,12 +38,12 @@
   <script>
     // EDIT YOUR LIST HERE:
     const items = [
-      "Idol / Song 1",
-      "Idol / Song 2",
-      "Idol / Song 3",
-      "Idol / Song 4",
-      "Idol / Song 5",
-      "Idol / Song 6"
+      "Doyoung (NCT)",
+      "Baekhyun (EXO)",
+      "Heejin (ARTMS)",
+      "Jiheon (Fromis_9)",
+      "Jungwoo (NCT)",
+      "Winter (aespa)"
     ];
 
     // Merge-sort pairwise comparison logic
