@@ -39,12 +39,38 @@
   <script>
     // EDIT YOUR LIST HERE:
     const items = [
-      "Doyoung (NCT)",
+      "Karina (aespa)",
+      "Giselle (aespa)",
+      "Winter (aespa)",
+      "Ningning (aespa)",
       "Baekhyun (EXO)",
-      "Heejin (ARTMS)",
-      "Jiheon (Fromis_9)",
+      "Chanyeol (EXO)",
+      "Chen (EXO)",
+      "D.O. (EXO)",
+      "Lay (EXO)",
+      "Suho (EXO)",
+      "Sehun (EXO)",
+      "Xiumin (EXO)",
+      "Taeyong (NCT)",
+      "Johnny (NCT)",
+      "Yuta (NCT)",
+      "Kun (NCT)",
+      "Doyoung (NCT)",
+      "Ten (NCT)",
+      "Jaehyun (NCT)",
       "Jungwoo (NCT)",
-      "Winter (aespa)"
+      "Xiaojun (NCT)",
+      "Hendery (NCT)",
+      "Renjun (NCT)",
+      "Jeno (NCT)",
+      "Haechan (NCT)",
+      "Jaemin (NCT)",
+      "Yangyang (NCT)",
+      "Chenle (NCT)",
+      "Jisung (NCT)",
+      
+      
+      
     ];
 
     // Merge-sort pairwise comparison logic
