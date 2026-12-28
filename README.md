@@ -216,9 +216,17 @@
     const categoryContainer = document.getElementById("category-list");
     const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
     uniqueGroups.forEach(group => {
-      const label = document.createElement("label");
-      label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
+      const label = document.createElement("aespa");
+      label.innerHTML = `<input type="checkbox" value="${aespa}" checked> ${aespa}`;
       categoryContainer.appendChild(label);
+    });
+
+     const categoryContainer = document.getElementById("category-list");
+    const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
+    uniqueGroups.forEach(group => {
+      const label = document.createElement("EXO");
+      label.innerHTML = `<input type="checkbox" value="${EXO}" checked> ${EXO}`;
+      categoryContainer.appendChild(EXO);
     });
 
     function toggleAll(checked) {
