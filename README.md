@@ -1,344 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bias Sorter</title>
-<style>
-  :root {
-    --bg: #f8f9fa;
-    --card: #ffffff;
-    --accent: #6c5ce7;
-    --accent-hover: #5a4bd1;
-    --text: #2d3436;
-    --muted: #636e72;
-    --border: #dfe6e9;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    colour: var(--text);
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 20px;
-    text-align: center;
-  }
-  h1 { margin-bottom: 5px; }
-  p.subtitle { colour: var(--muted); margin-top: 0; margin-bottom: 24px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bias Sorter</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-colour: #f8f9fa;
+      colour: #212529;
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 5px; }
+    .subtitle { colour: #6c757d; margin-bottom: 25px; }
+    
+    /* Category Selection Grid */
+    .filter-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 15px 0;
+    }
+    .categories label {
+      background: #e9ecef;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .categories input { margin-right: 6px; }
 
-  /* Selection Screen */
-  .filter-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-    text-align: left;
-  }
-  .filter-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-  .filter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
-  }
-  .filter-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    font-size: 15px;
-  }
+    /* Buttons */
+    button {
+      background: #111;
+      colour: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    button.secondary {
+      background: #e9ecef;
+      colour: #212529;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* Buttons */
-  button {
-    background: var(--accent);
-    colour: white;
-    border: none;
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  button:hover { background: var(--accent-hover); }
-  button.secondary {
-    background: #e2e8f0;
-    colour: var(--text);
-    padding: 8px 14px;
-    font-size: 14px;
-  }
-  button.secondary:hover { background: #cbd5e1; }
+    /* Battle Arena */
+    #battle-screen { display: none; }
+    .progress-text { font-weight: 600; margin-bottom: 15px; colour: #495057; }
+    .arena {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .card {
+      background: #fff;
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      padding: 12px;
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.15s, border-colour 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-colour: #111;
+    }
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #eee;
+    }
+    .card-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .card-group {
+      font-size: 13px;
+      colour: #6c757d;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
 
-  /* Battle Arena */
-  .progress-wrap {
-    width: 100%;
-    background: var(--border);
-    height: 10px;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .progress-bar {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.2s;
-  }
-  .progress-text { font-size: 13px; colour: var(--muted); margin-bottom: 18px; }
-
-  .battle-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 14px;
-    align-items: stretch;
-  }
-  .choice-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    cursor: pointer;
-    transition: transform 0.12s, border-colour 0.12s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .choice-card:hover {
-    transform: translateY(-3px);
-    border-colour: var(--accent);
-  }
-  .choice-card img {
-    width: 100%;
-    max-width: 240px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    background: #eee;
-  }
-  .choice-name { font-size: 18px; font-weight: 700; }
-  .choice-group { font-size: 13px; colour: var(--muted); margin-top: 2px; }
-
-  .mid-controls {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  /* Results */
-  .results-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-    text-align: left;
-  }
-  .result-row {
-    display: flex;
-    align-items: center;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    gap: 14px;
-  }
-  .rank-badge {
-    font-weight: 800;
-    font-size: 18px;
-    min-width: 36px;
-    colour: var(--accent);
-  }
-  .result-row img {
-    width: 54px;
-    height: 54px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-  .hidden { display: none; }
-
-  @media (max-width: 600px) {
-    .battle-grid { grid-template-columns: 1fr; }
-    .mid-controls { flex-direction: row; }
-  }
-</style>
+    /* Results Table */
+    #results-screen { display: none; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    th { background: #111; colour: #fff; }
+    .res-img {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 6px;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+  </style>
 </head>
 <body>
 
-  <h1>Custom Bias Sorter</h1>
-  <p class="subtitle">Select categories below, then pick your favorites head-to-head.</p>
+  <h1>Bias Sorter</h1>
+  <p class="subtitle">Select the groups/categories you want to include, then click Start.</p>
 
-  <!-- STEP 1: SELECTION SCREEN -->
-  <div id="setup-screen">
-    <div class="filter-box">
-      <div class="filter-header">
-        <strong>Filter by Group / Category</strong>
-        <div>
-          <button type="button" class="secondary" onclick="toggleAll(true)">Select All</button>
-          <button type="button" class="secondary" onclick="toggleAll(false)">Clear</button>
-        </div>
-      </div>
-      <div id="category-list" class="filter-grid"></div>
+  <!-- 1. SELECTION SCREEN -->
+  <div id="setup-screen" class="filter-box">
+    <div>
+      <button type="button" class="secondary" onclick="toggleAll(true)">Select All</button>
+      <button type="button" class="secondary" onclick="toggleAll(false)">Deselect All</button>
     </div>
-    <button onclick="startSort()">Start Sorting</button>
+    <div id="category-list" class="categories"></div>
+    <button type="button" onclick="startSorter()">Start Sorting</button>
   </div>
 
-  <!-- STEP 2: BATTLE SCREEN -->
-  <div id="battle-screen" class="hidden">
-    <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
-    <div id="progress-text" class="progress-text">Battle #1 — 0% sorted</div>
-
-    <div class="battle-grid">
-      <div class="choice-card" onclick="pick('left')">
+  <!-- 2. BATTLE SCREEN -->
+  <div id="battle-screen">
+    <div class="progress-text" id="progress">Battle #1 — 0% sorted</div>
+    <div class="arena">
+      <div class="card" onclick="pick('left')">
         <img id="left-img" src="" alt="">
-        <div id="left-name" class="choice-name"></div>
-        <div id="left-group" class="choice-group"></div>
+        <div class="card-name" id="left-name"></div>
+        <div class="card-group" id="left-group"></div>
       </div>
 
-      <div class="mid-controls">
-        <button type="button" class="secondary" onclick="pick('tie')">Tie</button>
-        <button type="button" class="secondary" id="undo-btn" onclick="undo()" disabled>Undo</button>
-      </div>
-
-      <div class="choice-card" onclick="pick('right')">
+      <div class="card" onclick="pick('right')">
         <img id="right-img" src="" alt="">
-        <div id="right-name" class="choice-name"></div>
-        <div id="right-group" class="choice-group"></div>
+        <div class="card-name" id="right-name"></div>
+        <div class="card-group" id="right-group"></div>
       </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="secondary" onclick="pick('tie')">I Like Both (Tie)</button>
+      <button type="button" class="secondary" id="undo-btn" onclick="undo()" disabled>Undo</button>
+      <button type="button" class="secondary" onclick="resetSorter()">Restart</button>
     </div>
   </div>
 
-  <!-- STEP 3: RESULTS SCREEN -->
-  <div id="result-screen" class="hidden">
-    <h2>Your Final Ranking</h2>
-    <button class="secondary" onclick="resetSorter()">Sort Again</button>
-    <div id="results-list" class="results-list"></div>
+  <!-- 3. RESULTS SCREEN -->
+  <div id="results-screen">
+    <h2>Your Ranking</h2>
+    <button type="button" class="secondary" onclick="resetSorter()">Sort Again</button>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Rank</th>
+          <th>Name</th>
+          <th>Group</th>
+        </tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
   </div>
 
-<script>
-  // ==========================================
-  // 1. EDIT YOUR ITEMS & IMAGE URLS HERE
-  // ==========================================
-  const ITEMS = [
-    { name: "Option 1", group: "Group A", img: "https://picsum.photos" },
-    { name: "Option 2", group: "Group A", img: "https://picsum.photos" },
-    { name: "Option 3", group: "Group A", img: "https://picsum.photos" },
-    { name: "Option 4", group: "Group B", img: "https://picsum.photos" },
-    { name: "Option 5", group: "Group B", img: "https://picsum.photos" },
-    { name: "Option 6", group: "Group C", img: "https://picsum.photos" }
-  ];
+  <script>
+    // ==========================================
+    // 1. EDIT YOUR ITEMS & IMAGES HERE
+    // ==========================================
+    const itemsData = [
+      { name: "Option 1", group: "Group A", img: "https://placeholder.com" },
+      { name: "Option 2", group: "Group A", img: "https://placeholder.com" },
+      { name: "Option 3", group: "Group A", img: "https://placeholder.com" },
+      { name: "Option 4", group: "Group B", img: "https://placeholder.com" },
+      { name: "Option 5", group: "Group B", img: "https://placeholder.com" },
+      { name: "Option 6", group: "Group B", img: "https://placeholder.com" }
+    ];
 
-  // Build category checkboxes automatically
-  const categories = [...new Set(ITEMS.map(item => item.group))];
-  const categoryContainer = document.getElementById("category-list");
-  categories.forEach(cat => {
-    const label = document.createElement("label");
-    label.className = "filter-item";
-    label.innerHTML = `<input type="checkbox" value="${cat}" checked> <span>${cat}</span>`;
-    categoryContainer.appendChild(label);
-  });
+    // ==========================================
+    // 2. SORTER ENGINE (MERGE SORT + TIES)
+    // ==========================================
+    let sortedLists = [];
+    let leftList = [], rightList = [], mergedList = [];
+    let leftIdx = 0, rightIdx = 0;
+    let battleCount = 0;
+    let totalBattlesEst = 0;
+    let historyStack = [];
 
-  function toggleAll(checked) {
-    document.querySelectorAll("#category-list input").forEach(cb => cb.checked = checked);
-  }
+    // Build category checkboxes on load
+    const categoryContainer = document.getElementById("category-list");
+    const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
+    uniqueGroups.forEach(group => {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
+      categoryContainer.appendChild(label);
+    });
 
-  // Merge-sort state variables
-  let activeItems = [];
-  let lists = [];
-  let parentIndices = [];
-  let leftIndex = 0, rightIndex = 0;
-  let leftPtr = 0, rightPtr = 0;
-  let merged = [];
-  let history = [];
-  let battleCount = 0;
-  let totalSteps = 0;
-  let completedSteps = 0;
-
-  function shuffle(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-  }
-
-  function startSort() {
-    const selectedGroups = Array.from(document.querySelectorAll("#category-list input:checked")).map(cb => cb.value);
-    activeItems = shuffle(ITEMS.filter(item => selectedGroups.includes(item.group)));
-
-    if (activeItems.length < 2) {
-      alert("Please select at least 2 items to sort.");
-      return;
+    function toggleAll(checked) {
+      document.querySelectorAll("#category-list input").forEach(cb => cb.checked = checked);
     }
 
-    // Initialize merge sort tree
-    lists = activeItems.map((_, idx) => [idx]);
-    parentIndices = [];
-    let queue = lists.map((_, idx) => idx);
-    totalSteps = 0;
+    function startSorter() {
+      const selectedGroups = Array.from(document.querySelectorAll("#category-list input:checked")).map(cb => cb.value);
+      const filtered = itemsData.filter(item => selectedGroups.includes(item.group));
 
-    while (queue.length > 1) {
-      let nextQueue = [];
-      for (let i = 0; i < queue.length; i += 2) {
-        if (i + 1 < queue.length) {
-          let newIdx = lists.length;
-          lists.push([]);
-          parentIndices.push([queue[i], queue[i + 1], newIdx]);
-          totalSteps += lists[queue[i]].length + lists[queue[i + 1]].length;
-          nextQueue.push(newIdx);
-        } else {
-          nextQueue.push(queue[i]);
-        }
+      if (filtered.length < 2) {
+        alert("Please select at least 2 items to sort.");
+        return;
       }
-      queue = nextQueue;
+
+      // Shuffle items so matchups aren't predictable
+      const shuffled = filtered.sort(() => Math.random() - 0.5);
+      
+      // Each item starts as an array of tied items: [[item1], [item2], ...]
+      sortedLists = shuffled.map(item => [item]);
+      battleCount = 0;
+      historyStack = [];
+      totalBattlesEst = Math.ceil(shuffled.length * Math.log2(shuffled.length));
+
+      document.getElementById("setup-screen").style.display = "none";
+      document.getElementById("results-screen").style.display = "none";
+      document.getElementById("battle-screen").style.display = "block";
+
+      nextPairToMerge();
     }
 
-    // Fix totalSteps calculation dynamically
-    totalSteps = Math.ceil(activeItems.length * Math.log2(activeItems.length));
-    completedSteps = 0;
-    battleCount = 1;
-    history = [];
-
-    document.getElementById("setup-screen").classList.add("hidden");
-    document.getElementById("battle-screen").classList.remove("hidden");
-
-    setupNextMerge();
-  }
-
-  function setupNextMerge() {
-    if (parentIndices.length === 0) {
-      showResults(lists[lists.length - 1]);
-      return;
+    function nextPairToMerge() {
+      if (sortedLists.length <= 1) {
+        showResults(sortedLists[0] || []);
+        return;
+      }
+      leftList = sortedLists.shift();
+      rightList = sortedLists.shift();
+      mergedList = [];
+      leftIdx = 0;
+      rightIdx = 0;
+      renderBattle();
     }
-    [leftIndex, rightIndex] = parentIndices[0];
-    leftPtr = 0;
-    rightPtr = 0;
-    merged = [];
-    renderBattle();
-  }
 
-  function renderBattle() {
-    const leftList = lists[leftIndex];
-    const rightList = lists[rightIndex];
+    function renderBattle() {
+      if (leftIdx >= leftList.length) {
+        mergedList.push(...rightList.slice(rightIdx));
+        sortedLists.push(mergedList);
+        nextPairToMerge();
+        return;
+      }
+      if (rightIdx >= rightList.length) {
+        mergedList.push(...leftList.slice(leftIdx));
+        sortedLists.push(mergedList);
+        nextPairToMerge();
+        return;
+      }
 
-    const leftItem = activeItems[leftList[leftPtr]];
-    const rightItem = activeItems[rightList[rightPtr]];
+      const leftItem = leftList[leftIdx][0];
+      const rightItem = rightList[rightIdx][0];
 
-    document.getElementById("left-img").src = leftItem.img;
-    document.getElementById("left-name").textContent = leftItem.name;
-    document.getElementById("left-group").textContent = leftItem.group;
+      document.getElementById("left-img").src = leftItem.img;
+      document.getElementById("left-name").textContent = leftItem.name;
+      document.getElementById("left-group").textContent = leftItem.group;
 
-    document.getElementById("right-img").src = rightItem.img;
-    document.getElementById("right-name").textContent = rightItem.name;
-    document.getElementById("right-group").textContent = rightItem.group;
+      document.getElementById("right-img").src = rightItem.img;
+      document.getElementById("right-name").textContent = rightItem.name;
+      document.getElementById("right-group").textContent = rightItem.group;
 
-    const pct = Math.min(99, Math.round((completedSteps / totalSteps) * 100));
-    document.getElementById("progress-bar").style.width = pct + "%";
+      const pct = Math.min(99, Math.round((battleCount / totalBattlesEst) * 100));
+      document.getElementById("progress").textContent = `Battle #${battleCount + 1} — ${pct}% sorted`;
+      document.getElementById("undo-btn").disabled = historyStack.length === 0;
+    }
+
+    function pick(choice) {
+      // Save snapshot for Undo
+      historyStack.push({
+        sortedLists: JSON.parse(JSON.stringify(sortedLists)),
+        leftList: JSON.parse(JSON.stringify(leftList)),
+        rightList: JSON.parse(JSON.stringify(rightList)),
+        mergedList: JSON.parse(JSON.stringify(mergedList)),
+        leftIdx,
+        rightIdx,
+        battleCount
+      });
+
+      battleCount++;
+
+      if (choice === "left") {
+        mergedList.push(leftList[leftIdx]);
+        leftIdx++;
+      } else if (choice === "right") {
+        mergedList.push(rightList[rightIdx]);
+        rightIdx++;
+      } else if (choice === "tie") {
+        mergedList.push([...leftList[leftIdx], ...rightList[rightIdx]]);
+        leftIdx++;
+        rightIdx++;
+      }
+
+      renderBattle();
+    }
+
+    function undo() {
