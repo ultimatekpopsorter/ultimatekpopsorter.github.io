@@ -1,168 +1,133 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>K-Pop Sorter</title>
-  <style>
-    body { background: #7afacd; font-family: sans-serif; text-align: center; max-width: 600px; margin: 40px auto; }
-    .battle { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
-    button { padding: 20px 30px; font-size: 18px; cursor: pointer; border-radius: 8px; border: 1px solid #ccc; }
-    button:hover { background-colour: #ff0002; }
-    .mid-btns button { padding: 10px 15px; font-size: 14px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { border: 1px solid #ddd; padding: 8px; }
-  </style>
+<meta charset="UTF-8">
+<title>Bias Sorter</title>
+<style>
+  body { font-family: sans-serif; text-align: center; background: #fafaf7; padding: 20px; }
+  .battle-box { display: flex; justify-content: center; gap: 20px; margin: 20px auto; max-width: 600px; }
+  .card { background: #fff; border: 2px solid #ddd; border-radius: 10px; padding: 15px; width: 200px; cursor: pointer; transition: 0.2s; }
+  .card:hover { border-colour: #ff6b81; transform: translateY(-3px); }
+  .card img { width: 160px; height: 160px; object-fit: cover; border-radius: 8px; }
+  .card p { font-weight: bold; margin: 10px 0 0; font-size: 16px; }
+  .controls { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  button { padding: 10px 15px; font-size: 14px; cursor: pointer; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+  button:hover { background: #eee; }
+  #results { max-width: 500px; margin: 20px auto; text-align: left; }
+  .result-row { display: flex; align-items: center; gap: 15px; background: #fff; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #eee; }
+  .result-row img { width: 45px; height: 45px; object-fit: cover; border-radius: 50%; }
+</style>
 </head>
 <body>
 
-  <h2>ULTIMATE KPOP SORTER</h2>
-  <p> hi chat idk how to code so this is gonna take a while. i need to learn how to add a FACKING undo button </p>
-  <p id="progress">Battle #1</p>
+<h2>Bias Sorter</h2>
+<p id="progress">Battle No. 1</p>
 
-  <div id="sorter-box">
-    <div class="battle">
-      <button id="left-btn" onclick="choose('left')"></button>
-      <button id="right-btn" onclick="choose('right')"></button>
-    </div>
-    <div class="mid-btns">
-      <button onclick="choose('tie')">Tie / Like Both</button>
-    </div>
+<div id="sorter-ui" class="battle-box">
+  <div class="card" onclick="pick('left')">
+    <img id="left-img" src="" alt="">
+    <p id="left-name"></p>
+  </div>
+  
+  <div class="controls">
+    <button onclick="pick('tie')">I Like Both</button>
+    <button onclick="undo()" id="undo-btn" disabled>Undo</button>
   </div>
 
-  <div id="results-box" style="display:none;">
-    <h3>Final Ranking</h3>
-    <table id="results-table">
-      <tr><th>Rank</th><th>Name</th></tr>
-    </table>
+  <div class="card" onclick="pick('right')">
+    <img id="right-img" src="" alt="">
+    <p id="right-name"></p>
   </div>
+</div>
 
-  <script>
-    // EDIT YOUR LIST HERE:
-    const items = [
-      "Winter (aespa)",
-      "Karina (aespa)",
-      "Giselle (aespa)",
-      "Ningning (aespa)",
-      "Baekhyun (EXO)",
-      "Chanyeol (EXO)",
-      "Chen (EXO)",
-      "D.O. (EXO)",
-      "Kai (EXO)",
-      "Lay (EXO)",
-      "Suho (EXO)",
-      "Sehun (EXO)",
-      "Xiumin (EXO)",
-      "Taeyong (NCT)",
-      "Johnny (NCT)",
-      "Yuta (NCT)",
-      "Kun (NCT)",
-      "Doyoung (NCT)",
-      "Ten (NCT)",
-      "Jaehyun (NCT)",
-      "Jungwoo (NCT)",
-      "Xiaojun (NCT)",
-      "Hendery (NCT)",
-      "Renjun (NCT)",
-      "Jeno (NCT)",
-      "Haechan (NCT)",
-      "Jaemin (NCT)",
-      "Yangyang (NCT)",
-      "Chenle (NCT)",
-      "Jisung (NCT)",
-      "Irene (Red Velvet)",
-      "Seulgi (Red Velvet)",
-      "Wendy (Red Velvet)",
-      "Joy (Red Velvet)",
-      "Yeri (Red Velvet)",
-      "Shotaro (Riize)",
-      "Sungchan (Riize)",
-      "Wonbin (Riize)",
-      "Sohee (Riize)",
-      "Anton (Riize)",
-      "Eunseok (Riize)",
-      "Jiwoo (Hearts2Hearts)",
-      "Carmen (Hearts2Hearts)",
-      "Stella (Heart2sHearts)",
-      "A-na (Hearts2hearts)",
-      "Yuha (Hearts2hearts)",
-      "Juun (Hearts2hearts)",
-      "Ian (Hearts2hearts)",
-      "Ye-on (Hearts2hearts)",
-      "Winwin",
-      "Xnghan",
-      
-      
-      
-    ];
+<div id="results" style="display:none;"></div>
 
-    // Merge-sort pairwise comparison logic
-    let lists = items.map(item => [item]);
-    let nextLists = [];
-    let leftList = [], rightList = [], merged = [];
-    let leftIdx = 0, rightIdx = 0, battleCount = 1;
+<script>
+  // ADD YOUR OPTIONS HERE (Replace names and direct image URLs)
+  const items = [
+    { name: "Option 1", img: "https://placeholder.com" },
+    { name: "Option 2", img: "https://placeholder.com" },
+    { name: "Option 3", img: "https://placeholder.com" },
+    { name: "Option 4", img: "https://placeholder.com" }
+  ];
 
-    function setupNextPair() {
-      if (lists.length <= 1) {
-        if (nextLists.length === 0) {
-          showResults(lists[0] || []);
-          return;
-        }
-        if (lists.length === 1) nextLists.push(lists[0]);
-        lists = nextLists;
-        nextLists = [];
-        if (lists.length === 1) {
-          showResults(lists[0]);
-          return;
-        }
-      }
-      leftList = lists.shift();
-      rightList = lists.shift();
-      merged = [];
-      leftIdx = 0;
-      rightIdx = 0;
-      updateButtons();
+  // Merge-sort state management
+  let lists = items.map(item => [item]);
+  let leftList = [], rightList = [], merged = [];
+  let leftIdx = 0, rightIdx = 0, battleCount = 1;
+  let history = [];
+
+  function saveState() {
+    history.push(JSON.stringify({ lists, leftList, rightList, merged, leftIdx, rightIdx, battleCount }));
+    document.getElementById("undo-btn").disabled = false;
+  }
+
+  function undo() {
+    if (!history.length) return;
+    const prev = JSON.parse(history.pop());
+    ({ lists, leftList, rightList, merged, leftIdx, rightIdx, battleCount } = prev);
+    document.getElementById("undo-btn").disabled = history.length === 0;
+    renderBattle();
+  }
+
+  function nextPair() {
+    if (leftIdx < leftList.length && rightIdx < rightList.length) {
+      renderBattle();
+      return;
     }
+    while (leftIdx < leftList.length) merged.push(leftList[leftIdx++]);
+    while (rightIdx < rightList.length) merged.push(rightList[rightIdx++]);
+    if (merged.length) lists.push(merged);
 
-    function updateButtons() {
-      document.getElementById("progress").innerText = `Battle #${battleCount}`;
-      document.getElementById("left-btn").innerText = leftList[leftIdx];
-      document.getElementById("right-btn").innerText = rightList[rightIdx];
+    if (lists.length <= 1) {
+      showResults(lists[0] || []);
+      return;
     }
+    leftList = lists.shift();
+    rightList = lists.shift();
+    merged = [];
+    leftIdx = 0;
+    rightIdx = 0;
+    renderBattle();
+  }
 
-    function choose(choice) {
-      battleCount++;
-      if (choice === 'left') {
-        merged.push(leftList[leftIdx++]);
-      } else if (choice === 'right') {
-        merged.push(rightList[rightIdx++]);
-      } else {
-        merged.push(leftList[leftIdx++]);
-        merged.push(rightList[rightIdx++]);
-      }
+  function renderBattle() {
+    document.getElementById("progress").innerText = `Battle No. ${battleCount}`;
+    document.getElementById("left-name").innerText = leftList[leftIdx].name;
+    document.getElementById("left-img").src = leftList[leftIdx].img;
+    document.getElementById("right-name").innerText = rightList[rightIdx].name;
+    document.getElementById("right-img").src = rightList[rightIdx].img;
+  }
 
-      if (leftIdx >= leftList.length || rightIdx >= rightList.length) {
-        while (leftIdx < leftList.length) merged.push(leftList[leftIdx++]);
-        while (rightIdx < rightList.length) merged.push(rightList[rightIdx++]);
-        nextLists.push(merged);
-        setupNextPair();
-      } else {
-        updateButtons();
-      }
+  function pick(choice) {
+    saveState();
+    battleCount++;
+    if (choice === 'left') {
+      merged.push(leftList[leftIdx++]);
+    } else if (choice === 'right') {
+      merged.push(rightList[rightIdx++]);
+    } else {
+      merged.push(leftList[leftIdx++]);
+      merged.push(rightList[rightIdx++]);
     }
+    nextPair();
+  }
 
-    function showResults(finalList) {
-      document.getElementById("sorter-box").style.display = "none";
-      document.getElementById("progress").innerText = "Sorting Complete!";
-      const table = document.getElementById("results-table");
-      finalList.forEach((item, index) => {
-        const row = table.insertRow();
-        row.insertCell(0).innerText = index + 1;
-        row.insertCell(1).innerText = item;
-      });
-      document.getElementById("results-box").style.display = "block";
-    }
+  function showResults(finalList) {
+    document.getElementById("sorter-ui").style.display = "none";
+    document.getElementById("progress").innerText = "Final Ranking";
+    const resDiv = document.getElementById("results");
+    resDiv.style.display = "block";
+    resDiv.innerHTML = finalList.map((item, i) => `
+      <div class="result-row">
+        <strong>#${i + 1}</strong>
+        <img src="${item.img}" alt="">
+        <span>${item.name}</span>
+      </div>
+    `).join("");
+  }
 
-    setupNextPair();
-  </script>
+  nextPair();
+</script>
 </body>
 </html>
