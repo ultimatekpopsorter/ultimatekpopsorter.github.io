@@ -219,16 +219,15 @@
       const label = document.createElement("group");
       label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
       categoryContainer.appendChild(aespa);
-    });
-
-     const categoryContainer = document.getElementById("category-list");
+       const categoryContainer = document.getElementById("category-list");
     const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
     uniqueGroups.forEach(group => {EXO
       const label = document.createElement("group");
       label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
-      categoryContainer.appendChild(EXO);
+      categoryContainer.appendChild(EXO);                                 
     });
 
+ 
     function toggleAll(checked) {
       document.querySelectorAll("#category-list input").forEach(cb => cb.checked = checked);
     }
