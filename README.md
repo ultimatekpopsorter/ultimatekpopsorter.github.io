@@ -194,12 +194,12 @@
     // 1. EDIT YOUR ITEMS & IMAGES HERE
     // ==========================================
     const itemsData = [
-      { name: "Option 1", group: "Group A", img: "https://placeholder.com" },
-      { name: "Option 2", group: "Group A", img: "https://placeholder.com" },
-      { name: "Option 3", group: "Group A", img: "https://placeholder.com" },
-      { name: "Option 4", group: "Group B", img: "https://placeholder.com" },
-      { name: "Option 5", group: "Group B", img: "https://placeholder.com" },
-      { name: "Option 6", group: "Group B", img: "https://placeholder.com" }
+      { name: "Giselle (aespa)", group: "aespa", img: "https://i.pinimg.com/736x/f9/3e/f4/f93ef4d5616fbaad8bc11d7974157a2c.jpg" },
+      { name: "Karina (aespa)", group: "aespa", img: "https://i.pinimg.com/736x/f2/e5/36/f2e53639cf463f51a2943c747e048f5a.jpg" },
+      { name: "Winter (aespa)", group: "aespa", img: "https://i.pinimg.com/1200x/d8/a3/2b/d8a32bd77ad08fc4c85c76069b659e46.jpg" },
+      { name: "Ningning (aespa)", group: "aespa", img: "https://i.pinimg.com/736x/88/15/56/8815562739e9413e0b7b0b05d3c009f3.jpg" },
+      { name: "Baekhyun (EXO)", group: "EXO", img: "https://i.pinimg.com/736x/3c/d5/54/3cd5542228d808ddc8c626b8b53887d1.jpg" },
+      { name: "Chen (EXO)", group: "EXO", img: "https://i.pinimg.com/736x/2a/1b/64/2a1b64d9cfe4a290ca57130defd24ed0.jpg" }
     ];
 
     // ==========================================
