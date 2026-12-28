@@ -215,17 +215,17 @@
     // Build category checkboxes on load
     const categoryContainer = document.getElementById("category-list");
     const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
-    uniqueGroups.forEach(group => {
-      const label = document.createElement("aespa");
-      label.innerHTML = `<input type="checkbox" value="${aespa}" checked> ${aespa}`;
-      categoryContainer.appendChild(label);
+    uniqueGroups.forEach(group => {aespa
+      const label = document.createElement("group");
+      label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
+      categoryContainer.appendChild(aespa);
     });
 
      const categoryContainer = document.getElementById("category-list");
     const uniqueGroups = [...new Set(itemsData.map(item => item.group))];
-    uniqueGroups.forEach(group => {
-      const label = document.createElement("EXO");
-      label.innerHTML = `<input type="checkbox" value="${EXO}" checked> ${EXO}`;
+    uniqueGroups.forEach(group => {EXO
+      const label = document.createElement("group");
+      label.innerHTML = `<input type="checkbox" value="${group}" checked> ${group}`;
       categoryContainer.appendChild(EXO);
     });
 
