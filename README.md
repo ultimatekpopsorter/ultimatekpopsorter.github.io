@@ -21,7 +21,10 @@
 <body>
 
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: aespa, EXO, H2H, NCT, Red Velvet, Shinee. can you tell i'm an sm stan lol </p>
+  <p> current groups: sm groups completed, adding loona and then hybe groups </p>
+  <p> known issues: the idgaf button doesnt work how it should? like it still </p> 
+  <p> works in the sense that it does tie your results but it doesnt combine the </p>
+  <p> tied results the way that other sorters do </p> 
   <p id="progress">Match #1</p>
 
   <div id="battle-area" class="battle-box">
