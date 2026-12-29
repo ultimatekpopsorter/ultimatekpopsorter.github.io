@@ -22,7 +22,7 @@
 
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
   <p> current groups: aespa, EXO, H2H, NCT, Red Velvet. can you tell i'm an sm stan lol </p>
-  <p id="progress">Battle #1</p>
+  <p id="progress">Match #1</p>
 
   <div id="battle-area" class="battle-box">
     <div class="card" id="left-card" onclick="pick('left')"></div>
