@@ -31,8 +31,8 @@
   </div>
 
   <div class="controls" id="controls">
-    <button onclick="pick('tie')">I Like Both Equally</button>
-    <button id="undo-btn" onclick="undo()" disabled>Undo Last Choice</button>
+    <button onclick="pick('tie')">idgaf</button>
+    <button id="undo-btn" onclick="undo()" disabled>undo</button>
   </div>
 
   <div id="results"></div>
@@ -41,10 +41,14 @@
     // 1. CUSTOMIZE YOUR ITEMS HERE
     const items = [
       { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
-      { name: "Giselle (aespa)", img: "https://placeholder.com" },
-      { name: "Winter (aespa)", img: "https://placeholder.com" },
-      { name: "Ningning (aespa)", img: "https://placeholder.com" },
-      { name: "Baekhyun (EXO)", img: "https://placeholder.com" }
+      { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
+      { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/4e/4e/88/4e4e88adb8ef92742a855e3813210b6e.jpg" },
+      { name: "Ningning (aespa)", img: "https://i.pinimg.com/736x/52/13/1f/52131ff1caf53b872582c9f45e2d8dc7.jpg" },
+      { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
+      { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
+      { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
+      { name: "D.O (EXO)", img: "https://i.pinimg.com/1200x/f9/d8/3c/f9d83ca414ef02cf3983de6c2a53efa9.jpg" }
+
     ];
 
     // 2. SORTING STATE & HISTORY FOR UNDO
