@@ -1,370 +1,351 @@
-
-  
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ULTIMATE KPOP SORTER</title>
-<style>
-  :root {
-    --bg: #f8f9fa;
-    --card-bg: #ffffff;
-    --primary: #6c5ce7;
-    --primary-hover: #5b4bc4;
-    --text: #2d3436;
-    --border: #dfe6e9;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-colour: var(--bg);
-    colour: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    margin: 0;
-  }
-  h1 { margin-bottom: 5px; }
-  p.subtitle { colour: #636e72; margin-top: 0; margin-bottom: 20px; }
-  
-  /* Battle Arena */
-  #sorter-container {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
-  }
-  .progress-bar-bg {
-    width: 100%;
-    height: 10px;
-    background: var(--border);
-    border-radius: 5px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  #progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--primary);
-    transition: width 0.2s ease;
-  }
-  #battle-counter { font-size: 0.9rem; colour: #636e72; margin-bottom: 20px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bias Sorter with Undo</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
 
-  .battle-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .choice-card {
-    background: var(--card-bg);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 15px;
-    cursor: pointer;
-    transition: transform 0.15s, border-colour 0.15s, box-shadow 0.15s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .choice-card:hover {
-    border-colour: var(--primary);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-  }
-  .choice-card img {
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    background: #eee;
-  }
-  .choice-card .name {
-    font-weight: 700;
-    font-size: 1.15rem;
-  }
+    * { box-sizing: border-box; }
 
-  /* Controls */
-  .controls {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 300px;
-    margin: 0 auto;
-  }
-  button {
-    padding: 12px 18px;
-    font-size: 1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    colour: var(--text);
-    transition: background 0.15s;
-  }
-  button:hover:not(:disabled) { background: #f1f2f6; }
-  button:disabled { opacity: 0.4; cursor: not-allowed; }
-  button.primary { background: var(--primary); colour: white; border: none; }
-  button.primary:hover { background: var(--primary-hover); }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
 
-  /* Results Table */
-  #results-container {
-    display: none;
-    width: 100%;
-    max-width: 500px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--card-bg);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
-  }
-  th, td {
-    padding: 12px 15px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-  th { background: var(--primary); colour: white; }
-  .result-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 600;
-  }
-  .result-item img {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-</style>
+    h1 { margin-bottom: 8px; text-align: center; }
+    p.subtitle { color: var(--muted); margin-top: 0; margin-bottom: 24px; text-align: center; }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      background: var(--border);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    /* Battle Arena */
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #fff;
+      user-select: none;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.15);
+    }
+
+    .choice-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e2e8f0;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .choice-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .mid-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .bottom-bar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Results Table */
+    .results-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rank-badge {
+      font-weight: 800;
+      width: 32px;
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .result-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .arena { grid-template-columns: 1fr; }
+      .mid-controls { flex-direction: row; justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
   <h1>Bias Sorter</h1>
-  <p class="subtitle">Click who you prefer to generate your ranking</p>
+  <p class="subtitle">Pick who you prefer in each matchup to generate your ranking.</p>
 
-  <div id="sorter-container">
-    <div class="progress-bar-bg"><div id="progress-fill"></div></div>
-    <div id="battle-counter">Battle #1 — 0% sorted</div>
-
-    <div class="battle-grid">
-      <div class="choice-card" id="left-card" onclick="pick('left')">
-        <img id="left-img" src="" alt="">
-        <div class="name" id="left-name"></div>
+  <div class="container">
+    <!-- SORTER VIEW -->
+    <div id="sorter-view">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
       </div>
-      <div class="choice-card" id="right-card" onclick="pick('right')">
-        <img id="right-img" src="" alt="">
-        <div class="name" id="right-name"></div>
+      <div class="progress-text" id="progress-text">Battle #1 — 0% sorted</div>
+
+      <div class="arena">
+        <div class="choice-card" id="left-card" onclick="vote('left')">
+          <img id="left-img" src="" alt="" />
+          <div class="choice-name" id="left-name"></div>
+        </div>
+
+        <div class="mid-controls">
+          <button class="btn-secondary" onclick="vote('tie')">Tie</button>
+          <button class="btn-secondary" id="undo-btn" onclick="undo()" disabled>↩ Undo</button>
+        </div>
+
+        <div class="choice-card" id="right-card" onclick="vote('right')">
+          <img id="right-img" src="" alt="" />
+          <div class="choice-name" id="right-name"></div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <small style="color: var(--muted);">Tip: Use ← / → arrow keys, ↓ for Tie, Z for Undo</small>
+        <button class="btn-secondary" onclick="initSorter()">Restart</button>
       </div>
     </div>
 
-    <div class="controls">
-      <button onclick="pick('tie')">I Like Both (Tie)</button>
-      <button id="undo-btn" onclick="undo()" disabled>↩ Undo Last Choice</button>
+    <!-- RESULTS VIEW -->
+    <div id="results-view" class="hidden">
+      <h2>Your Final Ranking</h2>
+      <ul class="results-list" id="results-list"></ul>
+      <div style="display: flex; gap: 10px; margin-top: 16px;">
+        <button class="btn-secondary" onclick="undoFromResults()">↩ Undo Last Pick</button>
+        <button class="btn-primary" onclick="initSorter()">Sort Again</button>
+      </div>
     </div>
   </div>
 
-  <div id="results-container">
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 60px;">Rank</th>
-          <th>Member</th>
-        </tr>
-      </thead>
-      <tbody id="results-body"></tbody>
-    </table>
-    <div class="controls">
-      <button class="primary" onclick="initSorter()">Restart Sorter</button>
-    </div>
-  </div>
+  <script>
+    // 1. CUSTOMIZE YOUR ITEMS & IMAGES HERE
+    const ITEMS = [
+      { id: 1, name: "Member A", img: "https://picsum.photos" },
+      { id: 2, name: "Member B", img: "https://picsum.photos" },
+      { id: 3, name: "Member C", img: "https://picsum.photos" },
+      { id: 4, name: "Member D", img: "https://picsum.photos" },
+      { id: 5, name: "Member E", img: "https://picsum.photos" },
+      { id: 6, name: "Member F", img: "https://picsum.photos" },
+      { id: 7, name: "Member G", img: "https://picsum.photos" }
+    ];
 
-<script>
-  // ==========================================
-  // 1. CUSTOMIZE YOUR ITEMS & IMAGES HERE
-  // ==========================================
-  const itemsData = [
-    { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/f2/e5/36/f2e53639cf463f51a2943c747e048f5a.jpg" },
-    { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/f9/3e/f4/f93ef4d5616fbaad8bc11d7974157a2c.jpg" },
-    { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/d8/a3/2b/d8a32bd77ad08fc4c85c76069b659e46.jpg" },
-    { name: "Ningning (aespa)", img: "https://i.pinimg.com/736x/88/15/56/8815562739e9413e0b7b0b05d3c009f3.jpg" },
-    { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/736x/3c/d5/54/3cd5542228d808ddc8c626b8b53887d1.jpg" },
-    { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
-    { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/2a/1b/64/2a1b64d9cfe4a290ca57130defd24ed0.jpg" }
-  ];
+    // State variables
+    let state = null;
+    let historyStack = []; // Stores deep snapshots for the Undo button
 
-  // ==========================================
-  // 2. MERGE-SORT ENGINE WITH UNDO SNAPSHOTS
-  // ==========================================
-  let list = [];
-  let parent = [];
-  let equal = [];
-  let rec = [];
-  let cmp1, cmp2, head1, head2, nrec;
-  let totalSize, finishSize, battleNum;
-  let historyStack = [];
-
-  function initSorter() {
-    document.getElementById("sorter-container").style.display = "block";
-    document.getElementById("results-container").style.display = "none";
-
-    // Shuffle initial array so matchups aren't identical every run
-    let indices = itemsData.map((_, i) => i).sort(() => Math.random() - 0.5);
-
-    list = [indices];
-    parent = [-1];
-    equal = new Array(itemsData.length + 1).fill(-1);
-    rec = [];
-    totalSize = 0;
-    finishSize = 0;
-    battleNum = 1;
-    historyStack = [];
-
-    // Build merge-sort tree
-    let mid, i = 0;
-    while (i < list.length) {
-      if (list[i].length >= 2) {
-        mid = Math.ceil(list[i].length / 2);
-        list.push(list[i].slice(0, mid));
-        totalSize += list[list.length - 1].length;
-        parent.push(i);
-
-        list.push(list[i].slice(mid));
-        totalSize += list[list.length - 1].length;
-        parent.push(i);
-      }
-      i++;
+    // Deep clone helper so history snapshots never mutate
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
-    cmp1 = list.length - 2;
-    cmp2 = list.length - 1;
-    head1 = 0;
-    head2 = 0;
-    nrec = 0;
-
-    updateUI();
-  }
-
-  function saveSnapshot() {
-    historyStack.push(JSON.stringify({
-      list, parent, equal, rec, cmp1, cmp2, head1, head2, nrec, finishSize, battleNum
-    }));
-  }
-
-  function undo() {
-    if (historyStack.length === 0) return;
-    const prev = JSON.parse(historyStack.pop());
-    list = prev.list;
-    parent = prev.parent;
-    equal = prev.equal;
-    rec = prev.rec;
-    cmp1 = prev.cmp1;
-    cmp2 = prev.cmp2;
-    head1 = prev.head1;
-    head2 = prev.head2;
-    nrec = prev.nrec;
-    finishSize = prev.finishSize;
-    battleNum = prev.battleNum;
-    updateUI();
-  }
-
-  function pick(choice) {
-    saveSnapshot();
-
-    if (choice === 'left') {
-      rec[nrec++] = list[cmp1][head1++];
-      finishSize++;
-      while (equal[rec[nrec - 1]] !== -1) {
-        rec[nrec++] = list[cmp1][head1++];
-        finishSize++;
+    // Shuffle array so matchups start in random order
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-    } else if (choice === 'right') {
-      rec[nrec++] = list[cmp2][head2++];
-      finishSize++;
-      while (equal[rec[nrec - 1]] !== -1) {
-        rec[nrec++] = list[cmp2][head2++];
-        finishSize++;
+      return copy;
+    }
+
+    function initSorter() {
+      historyStack = [];
+
+      // Each item starts as a 1-element sorted group (arrays handle ties)
+      // Example group: [ [item1], [item2, item3] ] -> item1 > (item2 == item3)
+      const shuffled = shuffle(ITEMS);
+      const initialQueue = shuffled.map(item => [[item]]);
+
+      // Estimate total comparisons for progress bar: ~ N * log2(N)
+      const totalSize = ITEMS.reduce((acc, _, i) => acc, 0);
+      let estimatedTotal = 0;
+      let sim = initialQueue.map(g => g.length);
+      while (sim.length > 1) {
+        const a = sim.shift();
+        const b = sim.shift();
+        estimatedTotal += (a + b - 1);
+        sim.push(a + b);
       }
-    } else if (choice === 'tie') {
-      rec[nrec++] = list[cmp1][head1++];
-      finishSize++;
-      while (equal[rec[nrec - 1]] !== -1) {
-        rec[nrec++] = list[cmp1][head1++];
-        finishSize++;
-      }
-      equal[rec[nrec - 1]] = list[cmp2][head2];
-      rec[nrec++] = list[cmp2][head2++];
-      finishSize++;
-      while (equal[rec[nrec - 1]] !== -1) {
-        rec[nrec++] = list[cmp2][head2++];
-        finishSize++;
+
+      state = {
+        queue: initialQueue,      // Remaining sorted sublists to merge
+        leftList: null,           // Current left sublist being merged
+        rightList: null,          // Current right sublist being merged
+        merged: [],               // Accumulator for current merge step
+        leftIdx: 0,
+        rightIdx: 0,
+        battleNum: 1,
+        completedComparisons: 0,
+        estimatedTotal: Math.max(1, estimatedTotal),
+        finished: false
+      };
+
+      prepareNextPair();
+      render();
+    }
+
+    function prepareNextPair() {
+      // If we are not actively merging two lists, pop the next two from queue
+      while (!state.finished) {
+        if (!state.leftList || !state.rightList) {
+          if (state.queue.length <= 1) {
+            state.finished = true;
+            return;
+          }
+          state.leftList = state.queue.shift();
+          state.rightList = state.queue.shift();
+          state.merged = [];
+          state.leftIdx = 0;
+          state.rightIdx = 0;
+        }
+
+        // Check if either sublist is exhausted
+        if (state.leftIdx >= state.leftList.length) {
+          while (state.rightIdx < state.rightList.length) {
+            state.merged.push(state.rightList[state.rightIdx++]);
+          }
+          state.queue.push(state.merged);
+          state.leftList = null;
+          state.rightList = null;
+        } else if (state.rightIdx >= state.rightList.length) {
+          while (state.leftIdx < state.leftList.length) {
+            state.merged.push(state.leftList[state.leftIdx++]);
+          }
+          state.queue.push(state.merged);
+          state.leftList = null;
+          state.rightList = null;
+        } else {
+          // Both lists have items ready to compare
+          return;
+        }
       }
     }
 
-    // Drain remaining elements if one side finishes
-    if (head1 < list[cmp1].length && head2 === list[cmp2].length) {
-      while (head1 < list[cmp1].length) {
-        rec[nrec++] = list[cmp1][head1++];
-        finishSize++;
-      }
-    } else if (head1 === list[cmp1].length && head2 < list[cmp2].length) {
-      while (head2 < list[cmp2].length) {
-        rec[nrec++] = list[cmp2][head2++];
-        finishSize++;
-      }
-    }
+    function vote(choice) {
+      if (state.finished) return;
 
-    // Move up the merge tree when both sublists are exhausted
-    if (head1 === list[cmp1].length && head2 === list[cmp2].length) {
-      for (let i = 0; i < list[cmp1].length + list[cmp2].length; i++) {
-        list[parent[cmp1]][i] = rec[i];
-      }
-      list.pop();
-      list.pop();
-      cmp1 -= 2;
-      cmp2 -= 2;
-      head1 = 0;
-      head2 = 0;
-      nrec = 0;
-      rec = [];
-    }
+      // Save current state BEFORE applying the vote
+      historyStack.push(clone(state));
 
-    if (cmp1 < 0) {
-      showResults();
-    } else {
-      battleNum++;
-      updateUI();
-    }
-  }
-
-  function updateUI() {
-    const percent = Math.floor((finishSize * 100) / totalSize);
-    document.getElementById("progress-fill").style.width = percent + "%";
-    document.getElementById("battle-counter").innerText = `Battle #${battleNum} — ${percent}% sorted`;
-
-    const leftItem = itemsData[list[cmp1][head1]];
-    const rightItem = itemsData[list[cmp2][head2]];
-
-    document.getElementById("left-img").src = leftItem.img;
-    document.getElementById("left-name").innerText = leftItem.name;
-
-    document.getElementById("right-img").src = rightItem.img;
-    document.getElementById("right-name").innerText = rightItem.name;
-
-    document.getElementById("undo-btn").disabled = historyStack.length === 0;
-  }
-
-  function showResults() {
-    document.getElementById("sorter-container").style.display = "none";
-    document.getElementById("results-container").style.display = "block";
-
-    
-  
+      if (choice === 'left') {
+        state.merged.push(state.leftList[state.leftIdx++]);
+      } else if (choice === 'right') {
+        state.merged.push(state.rightList[state.rightIdx++]);
+      } else if (choice === 'tie') {
+        // Combine tied groups into one rank bucket
+        const combinedGroup = [
+          ...state.leftList[state.leftIdx++],
+          ...state.rightList[state.rightIdx++]
+        ];
