@@ -47,7 +47,22 @@
       { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
       { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
       { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
-      { name: "D.O (EXO)", img: "https://i.pinimg.com/1200x/f9/d8/3c/f9d83ca414ef02cf3983de6c2a53efa9.jpg" }
+      { name: "D.O (EXO)", img: "https://i.pinimg.com/1200x/f9/d8/3c/f9d83ca414ef02cf3983de6c2a53efa9.jpg" },
+      { name: "Kai (EXO)", img: "https://i.pinimg.com/736x/80/75/e0/8075e08788c3a04afd004608d01e6044.jpg" },
+      { name: "Lay (EXO)", img: "https://i.pinimg.com/736x/ed/9e/53/ed9e53cfeebfa7ce998dfc0ac6b191c0.jpg" },
+      { name: "Sehun (EXO)", img: "https://i.pinimg.com/736x/08/fb/82/08fb82fb3d337682adbfb79b3535abe2.jpg" },
+      { name: "Suho (EXO)", img: "https://i.pinimg.com/736x/b0/24/e0/b024e0d3c6d62c78ba3e6650ca143076.jpg" },
+      { name: "Xiumin (EXO)", img: "https://i.pinimg.com/736x/3c/71/ed/3c71ed6368535bfab08ea56c0a77a4e5.jpg" },
+      { name: "Jiwoo (Hearts2Hearts)", img: "https://i.pinimg.com/736x/60/24/76/602476a5fff340c925ff11b1486f95e3.jpg" },
+      { name: "Carmen (Hearts2Hearts)", img: "https://i.pinimg.com/736x/01/f6/17/01f617ad192ab47bc2d165879eafe651.jpg" },
+      { name: "Stella (Hearts2Hearts)", img: "https://i.pinimg.com/736x/33/17/a5/3317a52915fd078e9bfbd2067e083d01.jpg" },
+      { name: "Yuha (Hearts2Hearts)", img: "https://i.pinimg.com/1200x/a6/c6/f8/a6c6f8c52d0b88554071df8aefdbb778.jpg" },
+      { name: "Juun (Hearts2Hearts)", img: "https://i.pinimg.com/736x/0c/cf/e8/0ccfe8030f61fbfab05e375b1c648e84.jpg" },
+      { name: "A-na (Hearts2Hearts)", img: "https://i.pinimg.com/736x/2e/13/db/2e13dbf08803d761a2bd68a9cbe755e8.jpg" },
+      { name: "Ian (Hearts2Hearts)", img: "https://i.pinimg.com/736x/5e/5e/d2/5e5ed2bd14a8cefddc429c65b7f0e686.jpg" },
+      { name: "Ye-on (Hearts2Hearts)", img: "https://i.pinimg.com/736x/24/57/c4/2457c4bdd003932fe35c4ada213cf658.jpg" }
+
+
 
     ];
 
