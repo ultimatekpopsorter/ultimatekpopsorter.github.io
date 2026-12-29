@@ -40,7 +40,7 @@
   <script>
     // 1. CUSTOMIZE YOUR ITEMS HERE
     const items = [
-      { name: "Karina (aespa)", img: "https://placeholder.com" },
+      { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
       { name: "Giselle (aespa)", img: "https://placeholder.com" },
       { name: "Winter (aespa)", img: "https://placeholder.com" },
       { name: "Ningning (aespa)", img: "https://placeholder.com" },
