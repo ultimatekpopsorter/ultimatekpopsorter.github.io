@@ -15,7 +15,7 @@
     .controls button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
     table { margin: 20px auto; border-collapse: collapse; width: 350px; background: #99f7d5; }
     th, td { border: 1px solid #ddd; padding: 10px; }
-    th { background: #6c5ce7; colour: #99f7d5; }
+    th { background: #99f7d5; colour: #99f7d5; }
   </style>
 </head>
 <body>
