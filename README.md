@@ -37,7 +37,7 @@
   <div id="results"></div>
 
   <script>
-    // 1. CUSTOMIZE YOUR ITEMS HERE
+    
     const items = [
       { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
       { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
@@ -111,7 +111,7 @@
 
     ];
 
-    // 2. SORTING STATE & HISTORY FOR UNDO
+    //  SORTING STATE & HISTORY FOR UNDO
     let state = {
       sublists: items.map(item => [item]), // Each item starts as a list of 1
       leftList: [],
