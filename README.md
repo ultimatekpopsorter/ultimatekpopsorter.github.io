@@ -362,3 +362,80 @@
 
       if (choice === "left") {
         state.merged.push(state.leftList.shift());
+        
+} else if (choice === "right") {
+state.merged.push(state.rightList.shift());
+        
+} else if (choice === "tie") {
+const lGroup = state.leftList.shift();
+const rGroup = state.rightList.shift();
+state.merged.push([...lGroup, ...rGroup]);
+}
+state.battleCount++;
+advancePair();
+}
+function undo() {
+if (history.length === 0) return;
+state = JSON.parse(history.pop());
+renderBattle();
+}
+function renderBattle() {
+const leftChar = state.leftList[0][0];
+const rightChar = state.rightList[0][0];
+document.getElementById("left-img").src = leftChar.img;
+document.getElementById("left-name").textContent = leftChar.name;
+document.getElementById("left-group").textContent = leftChar.group || "";
+document.getElementById("right-img").src = rightChar.img;
+document.getElementById("right-name").textContent = rightChar.name;
+document.getElementById("right-group").textContent = rightChar.group || "";
+const pct = Math.min(99, Math.round((state.battleCount / state.totalEstimated) * 100));
+document.getElementById("battle-num").textContent = Battle #${state.battleCount + 1};
+document.getElementById("progress-pct").textContent = ${pct}% sorted;
+document.getElementById("progress-fill").style.width = ${pct}%;
+document.getElementById("undo-btn").disabled = history.length === 0;
+}
+function renderResults() {
+document.getElementById("arena").style.display = "none";
+document.getElementById("progress-wrap").style.display = "none";
+const resultsEl = document.getElementById("results");
+resultsEl.style.display = "flex";
+const rankedGroups = state.queue[0] || [];
+const flatRanked = [];
+let currentRank = 1;
+rankedGroups.forEach(group => {
+group.forEach(char => {
+flatRanked.push({ rank: currentRank, ...char });
+});
+currentRank += group.length;
+});
+// Top 3 Podium
+const podiumEl = document.getElementById("podium");
+podiumEl.innerHTML = "";
+flatRanked.slice(0, 3).forEach((item, idx) => {
+podiumEl.innerHTML += <div class="podium-item rank-${idx + 1}"> <div class="rank-badge">#${item.rank}</div> <img src="${item.img}" alt="${item.name}" /> <div class="name">${item.name}</div> </div>;
+});
+// Full Table
+const tbody = document.getElementById("result-body");
+tbody.innerHTML = "";
+flatRanked.forEach(item => {
+tbody.innerHTML += `
+#${item.rank}
+`;
+});
+window._latestRanking = flatRanked;
+}
+function copyResults() {
+if (!window._latestRanking) return;
+const text = window._latestRanking
+.map(item => ${item.rank}. ${item.name}${item.group ?  (${item.group}) : ""})
+.join("\n");
+navigator.clipboard.writeText(text).then(() => alert("Ranking copied to clipboard!"));
+}
+// Keyboard shortcuts: Left Arrow, Right Arrow, Down Arrow (Tie)
+document.addEventListener("keydown", (e) => {
+if (state.finished) return;
+if (e.key === "ArrowLeft") choose("left");
+if (e.key === "ArrowRight") choose("right");
+if (e.key === "ArrowDown") choose("tie");
+});
+initSorter();
