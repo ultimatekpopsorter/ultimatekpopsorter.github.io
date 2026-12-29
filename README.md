@@ -3,254 +3,294 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bias Sorter with Undo</title>
+  <title>Bias Sorter</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-hover: #222630;
+      --border: #2c313d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      margin: 0;
-      padding: 20px;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
+      padding: 2rem 1rem;
     }
 
-    h1 { margin-bottom: 8px; text-align: center; }
-    p.subtitle { color: var(--muted); margin-top: 0; margin-bottom: 24px; text-align: center; }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 
     /* Progress Bar */
     .progress-wrap {
       width: 100%;
-      background: var(--border);
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
+      max-width: 640px;
+      margin-bottom: 1.5rem;
     }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
-    .progress-text {
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
       font-size: 0.85rem;
       color: var(--muted);
-      text-align: right;
-      margin-bottom: 20px;
+      margin-bottom: 0.4rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
     }
 
     /* Battle Arena */
     .arena {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      gap: 16px;
+      gap: 1rem;
       align-items: center;
+      width: 100%;
+      max-width: 680px;
     }
 
-    .choice-card {
+    .card {
+      background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 1rem;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      background: #fff;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       user-select: none;
     }
-
-    .choice-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.15);
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--card-hover);
     }
-
-    .choice-card img {
+    .card img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       border-radius: 10px;
-      background: #e2e8f0;
-      margin-bottom: 12px;
-      display: block;
+      background: #252934;
+      margin-bottom: 0.75rem;
     }
-
-    .choice-name {
-      font-weight: 700;
+    .card .name {
       font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .card .group {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
     }
 
     .mid-controls {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      align-items: center;
+      gap: 0.6rem;
     }
 
     button {
-      border: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
+    button:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--accent);
     }
-    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-
     button:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
     }
-
-    .bottom-bar {
-      margin-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
     }
 
-    /* Results Table */
-    .results-list {
-      list-style: none;
-      padding: 0;
-      margin: 16px 0;
+    /* Results */
+    #results {
+      display: none;
+      width: 100%;
+      max-width: 640px;
+      flex-direction: column;
+      gap: 1rem;
     }
-
-    .result-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
     }
-
+    .podium-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .podium-item.rank-1 { border-color: #fbbf24; }
+    .podium-item.rank-2 { border-color: #9ca3af; }
+    .podium-item.rank-3 { border-color: #d97706; }
+    .podium-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0.4rem 0;
+    }
     .rank-badge {
       font-weight: 800;
-      width: 32px;
-      text-align: center;
-      color: var(--primary);
-      font-size: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--accent);
     }
 
-    .result-item img {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .result-table th, .result-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .result-table th {
+      background: #14171d;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .result-row-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .result-row-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
       object-fit: cover;
     }
-
-    .hidden { display: none; }
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
 
     @media (max-width: 600px) {
-      .arena { grid-template-columns: 1fr; }
-      .mid-controls { flex-direction: row; justify-content: center; }
+      .arena {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mid-controls {
+        grid-column: span 2;
+        flex-direction: row;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
 
   <h1>Bias Sorter</h1>
-  <p class="subtitle">Pick who you prefer in each matchup to generate your ranking.</p>
+  <p class="subtitle">Pick who you prefer in each matchup (or use Left/Right arrow keys)</p>
 
-  <div class="container">
-    <!-- SORTER VIEW -->
-    <div id="sorter-view">
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progress-bar"></div>
-      </div>
-      <div class="progress-text" id="progress-text">Battle #1 — 0% sorted</div>
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-info">
+      <span id="battle-num">Battle #1</span>
+      <span id="progress-pct">0% sorted</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
 
-      <div class="arena">
-        <div class="choice-card" id="left-card" onclick="vote('left')">
-          <img id="left-img" src="" alt="" />
-          <div class="choice-name" id="left-name"></div>
-        </div>
-
-        <div class="mid-controls">
-          <button class="btn-secondary" onclick="vote('tie')">Tie</button>
-          <button class="btn-secondary" id="undo-btn" onclick="undo()" disabled>↩ Undo</button>
-        </div>
-
-        <div class="choice-card" id="right-card" onclick="vote('right')">
-          <img id="right-img" src="" alt="" />
-          <div class="choice-name" id="right-name"></div>
-        </div>
-      </div>
-
-      <div class="bottom-bar">
-        <small style="color: var(--muted);">Tip: Use ← / → arrow keys, ↓ for Tie, Z for Undo</small>
-        <button class="btn-secondary" onclick="initSorter()">Restart</button>
-      </div>
+  <div class="arena" id="arena">
+    <div class="card" id="left-card" onclick="choose('left')">
+      <img id="left-img" src="" alt="" />
+      <div class="name" id="left-name"></div>
+      <div class="group" id="left-group"></div>
     </div>
 
-    <!-- RESULTS VIEW -->
-    <div id="results-view" class="hidden">
-      <h2>Your Final Ranking</h2>
-      <ul class="results-list" id="results-list"></ul>
-      <div style="display: flex; gap: 10px; margin-top: 16px;">
-        <button class="btn-secondary" onclick="undoFromResults()">↩ Undo Last Pick</button>
-        <button class="btn-primary" onclick="initSorter()">Sort Again</button>
-      </div>
+    <div class="mid-controls">
+      <button onclick="choose('tie')">Tie</button>
+      <button id="undo-btn" onclick="undo()" disabled>Undo</button>
+    </div>
+
+    <div class="card" id="right-card" onclick="choose('right')">
+      <img id="right-img" src="" alt="" />
+      <div class="name" id="right-name"></div>
+      <div class="group" id="right-group"></div>
+    </div>
+  </div>
+
+  <div id="results">
+    <div class="podium" id="podium"></div>
+    <table class="result-table">
+      <thead>
+        <tr>
+          <th style="width: 70px;">Rank</th>
+          <th>Character</th>
+        </tr>
+      </thead>
+      <tbody id="result-body"></tbody>
+    </table>
+    <div class="actions">
+      <button class="primary" onclick="copyResults()">Copy Text Ranking</button>
+      <button onclick="initSorter()">Restart</button>
     </div>
   </div>
 
   <script>
-    // 1. CUSTOMIZE YOUR ITEMS & IMAGES HERE
-    const ITEMS = [
-      { id: 1, name: "Member A", img: "https://picsum.photos" },
-      { id: 2, name: "Member B", img: "https://picsum.photos" },
-      { id: 3, name: "Member C", img: "https://picsum.photos" },
-      { id: 4, name: "Member D", img: "https://picsum.photos" },
-      { id: 5, name: "Member E", img: "https://picsum.photos" },
-      { id: 6, name: "Member F", img: "https://picsum.photos" },
-      { id: 7, name: "Member G", img: "https://picsum.photos" }
+    // =========================================================
+    // 1. ADD YOUR CHARACTERS & IMAGES HERE
+    // =========================================================
+    const characters = [
+      { name: "Karina", group: "Aespa", img: "https://placehold.co" },
+      { name: "Giselle", group: "Aespa", img: "https://placehold.co" },
+      { name: "Character 3", group: "Series / Group B", img: "https://placehold.co" },
+      { name: "Character 4", group: "Series / Group B", img: "https://placehold.co" },
+      { name: "Character 5", group: "Series / Group C", img: "https://placehold.co" },
+      { name: "Character 6", group: "Series / Group C", img: "https://placehold.co" }
     ];
 
-    // State variables
+    // =========================================================
+    // 2. MERGE-SORT ENGINE (No edits needed below)
+    // =========================================================
     let state = null;
-    let historyStack = []; // Stores deep snapshots for the Undo button
+    let history = [];
 
-    // Deep clone helper so history snapshots never mutate
-    function clone(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    // Shuffle array so matchups start in random order
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -261,91 +301,64 @@
     }
 
     function initSorter() {
-      historyStack = [];
-
-      // Each item starts as a 1-element sorted group (arrays handle ties)
-      // Example group: [ [item1], [item2, item3] ] -> item1 > (item2 == item3)
-      const shuffled = shuffle(ITEMS);
-      const initialQueue = shuffled.map(item => [[item]]);
-
-      // Estimate total comparisons for progress bar: ~ N * log2(N)
-      const totalSize = ITEMS.reduce((acc, _, i) => acc, 0);
-      let estimatedTotal = 0;
-      let sim = initialQueue.map(g => g.length);
-      while (sim.length > 1) {
-        const a = sim.shift();
-        const b = sim.shift();
-        estimatedTotal += (a + b - 1);
-        sim.push(a + b);
-      }
+      const shuffled = shuffle(characters.map((c, idx) => ({ ...c, id: idx })));
+      // Each item starts as a sorted list of 1 item (ties are grouped inside sub-arrays)
+      const queue = shuffled.map(item => [[item]]);
+      const totalEstimated = Math.max(1, Math.ceil(characters.length * Math.log2(characters.length)));
 
       state = {
-        queue: initialQueue,      // Remaining sorted sublists to merge
-        leftList: null,           // Current left sublist being merged
-        rightList: null,          // Current right sublist being merged
-        merged: [],               // Accumulator for current merge step
-        leftIdx: 0,
-        rightIdx: 0,
-        battleNum: 1,
-        completedComparisons: 0,
-        estimatedTotal: Math.max(1, estimatedTotal),
+        queue,
+        leftList: null,
+        rightList: null,
+        merged: [],
+        battleCount: 0,
+        totalEstimated,
         finished: false
       };
+      history = [];
 
-      prepareNextPair();
-      render();
+      document.getElementById("arena").style.display = "grid";
+      document.getElementById("progress-wrap").style.display = "block";
+      document.getElementById("results").style.display = "none";
+      advancePair();
     }
 
-    function prepareNextPair() {
-      // If we are not actively merging two lists, pop the next two from queue
-      while (!state.finished) {
-        if (!state.leftList || !state.rightList) {
-          if (state.queue.length <= 1) {
-            state.finished = true;
+    function advancePair() {
+      while (true) {
+        if (state.leftList && state.rightList) {
+          if (state.leftList.length === 0) {
+            state.merged.push(...state.rightList);
+            state.queue.push(state.merged);
+            state.leftList = null;
+            state.rightList = null;
+            state.merged = [];
+          } else if (state.rightList.length === 0) {
+            state.merged.push(...state.leftList);
+            state.queue.push(state.merged);
+            state.leftList = null;
+            state.rightList = null;
+            state.merged = [];
+          } else {
+            renderBattle();
             return;
           }
-          state.leftList = state.queue.shift();
-          state.rightList = state.queue.shift();
-          state.merged = [];
-          state.leftIdx = 0;
-          state.rightIdx = 0;
         }
 
-        // Check if either sublist is exhausted
-        if (state.leftIdx >= state.leftList.length) {
-          while (state.rightIdx < state.rightList.length) {
-            state.merged.push(state.rightList[state.rightIdx++]);
-          }
-          state.queue.push(state.merged);
-          state.leftList = null;
-          state.rightList = null;
-        } else if (state.rightIdx >= state.rightList.length) {
-          while (state.leftIdx < state.leftList.length) {
-            state.merged.push(state.leftList[state.leftIdx++]);
-          }
-          state.queue.push(state.merged);
-          state.leftList = null;
-          state.rightList = null;
-        } else {
-          // Both lists have items ready to compare
+        if (state.queue.length <= 1) {
+          state.finished = true;
+          renderResults();
           return;
         }
+
+        state.leftList = state.queue.shift();
+        state.rightList = state.queue.shift();
+        state.merged = [];
       }
     }
 
-    function vote(choice) {
+    function choose(choice) {
       if (state.finished) return;
+      history.push(JSON.stringify(state));
 
-      // Save current state BEFORE applying the vote
-      historyStack.push(clone(state));
-
-      if (choice === 'left') {
-        state.merged.push(state.leftList[state.leftIdx++]);
-      } else if (choice === 'right') {
-        state.merged.push(state.rightList[state.rightIdx++]);
-      } else if (choice === 'tie') {
-        // Combine tied groups into one rank bucket
-        const combinedGroup = [
-          ...state.leftList[state.leftIdx++],
-          ...state.rightList[state.rightIdx++]
-        ];
+      if (choice === "left") {
+        state.merged.push(state.leftList.shift());
