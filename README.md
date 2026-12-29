@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,12 +15,11 @@
     .controls button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
     table { margin: 20px auto; border-collapse: collapse; width: 350px; background: white; }
     th, td { border: 1px solid #ddd; padding: 10px; }
-    th { background: #6c5ce7; colour: white; }
+    th { background: #6c5ce7; colour: #99f7d5; }
   </style>
 </head>
 <body>
 
-  <h1>Bias Sorter</h1>
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
   <p> current groups: aespa, EXO, H2H, NCT, Red Velvet. can you tell i'm an sm stan lol </p>
   <p id="progress">Battle #1</p>
