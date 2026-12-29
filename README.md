@@ -40,18 +40,18 @@
   <div id="results"></div>
 
   <script>
-    function shuffleArray(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-}
+
     
     const items = [
       { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
       { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
       { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/4e/4e/88/4e4e88adb8ef92742a855e3813210b6e.jpg" },
       { name: "Ningning (aespa)", img: "https://i.pinimg.com/736x/52/13/1f/52131ff1caf53b872582c9f45e2d8dc7.jpg" },
+      { name: "Haseul (artms)", img: "https://i.pinimg.com/736x/df/19/0c/df190c74795853907a3c9ab7f2b5612d.jpg" },
+      { name: "Jinsoul (artms)", img: "https://i.pinimg.com/736x/3b/d8/10/3bd810c50783f72a469bf5756c064184.jpg" },
+      { name: "Kim Lip (artms)", img: "https://i.pinimg.com/736x/6a/02/97/6a0297cceb8aa6b9907336fa5c6cff57.jpg" },
+      { name: "Heejin (artms)", img: "https://i.pinimg.com/736x/ba/d6/87/bad687d36718e036829cf42304c9a4ae.jpg" },
+      { name: "Choerry (artms)", img: "https://i.pinimg.com/736x/e8/fb/a6/e8fba67d4f80b57744a92869df62dcf0.jpg" },
       { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
       { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
       { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
@@ -77,6 +77,10 @@
       { name: "A-na (Hearts2Hearts)", img: "https://i.pinimg.com/736x/2e/13/db/2e13dbf08803d761a2bd68a9cbe755e8.jpg" },
       { name: "Ian (Hearts2Hearts)", img: "https://i.pinimg.com/736x/5e/5e/d2/5e5ed2bd14a8cefddc429c65b7f0e686.jpg" },
       { name: "Ye-on (Hearts2Hearts)", img: "https://i.pinimg.com/736x/24/57/c4/2457c4bdd003932fe35c4ada213cf658.jpg" },
+      { name: "Vivi (Loossemble)", img: "https://i.pinimg.com/1200x/38/ba/20/38ba2040985fa46132e181f287ce58e9.jpg" },
+      { name: "Hyeju (Loossemble)", img: "https://i.pinimg.com/736x/cd/f0/d7/cdf0d77c49ab8f22d558b6f7ec1b08ee.jpg" },
+      { name: "Go Won (Loossemble)", img: "https://i.pinimg.com/736x/ec/14/ac/ec14acc16958b96e2640521318101cac.jpg" },
+      { name: "Hyunjin (Loossemble)", img: "https://i.pinimg.com/1200x/9f/ad/89/9fad898d6440f6c77f47498d1e8db64d.jpg" },
       { name: "Taeyong (NCT)", img: "https://i.pinimg.com/1200x/ca/4c/ff/ca4cff27bbc71191dfe0c43fd961c98a.jpg" },
       { name: "Johnny (NCT)", img: "https://i.pinimg.com/736x/01/df/34/01df349c4c1d17b7f82856436753092e.jpg" },
       { name: "Yuta (NCT)", img: "https://i.pinimg.com/736x/a1/08/c9/a108c904bc9cabf297fe5a9be69c9ef9.jpg" },
@@ -111,14 +115,18 @@
       { name: "Eunseok (Riize)", img: "https://i.pinimg.com/736x/33/b6/41/33b64111ae7cb34fdd4938034292677e.jpg" },
       { name: "Sohee (Riize)", img: "https://i.pinimg.com/736x/80/12/b8/8012b88e1d35fd41c062c6ef53277e40.jpg" },
       { name: "Anton (Riize)", img: "https://i.pinimg.com/736x/44/2c/7f/442c7fc9d1c0c0f9d10fbf416ba4aaa8.jpg" },
-      { name: "BoA)", img: "https://i.pinimg.com/736x/cc/d5/cb/ccd5cb9689ff61914aea9a65ea8eb764.jpg" },
+      { name: "BoA", img: "https://i.pinimg.com/736x/cc/d5/cb/ccd5cb9689ff61914aea9a65ea8eb764.jpg" },
       { name: "Xnghan", img: "https://i.pinimg.com/736x/37/92/6e/37926e86528490ce1a9d81314ce33915.jpg" },
       { name: "Winwin", img: "https://i.pinimg.com/736x/cd/dc/7f/cddc7fa1e886c564b563fc0cbed42603.jpg" },
+      { name: "Chuu", img: "https://i.pinimg.com/736x/98/84/d7/9884d77ddc3703f691b6de2d2b14c653.jpg" },
       { name: "Onew (SHINee)", img: "https://i.pinimg.com/736x/f4/8e/86/f48e8607de40a4be329b2004ef5e3119.jpg" },
       { name: "Jonghyun (SHINee)", img: "https://i.pinimg.com/736x/b4/b6/c1/b4b6c19429512084fd87f97f9a82f6e6.jpg" },
       { name: "Key (SHINee)", img: "https://i.pinimg.com/736x/fc/a5/0a/fca50a1502f2a5a849b39a332221a2d3.jpg" },
       { name: "Minho (SHINee)", img: "https://i.pinimg.com/736x/88/13/11/88131128c7bae0433fcea335494bbf33.jpg" },
-      { name: "Taemin (SHINee)", img: "https://i.pinimg.com/736x/aa/fb/9c/aafb9cc06fdd4c2cfdcc4cf7c620d797.jpg" }
+      { name: "Taemin (SHINee)", img: "https://i.pinimg.com/736x/aa/fb/9c/aafb9cc06fdd4c2cfdcc4cf7c620d797.jpg" },
+      { name: "Yves", img: "https://i.pinimg.com/736x/9c/bc/47/9cbc476ab1f8cb1f10cc8d420ff26ce8.jpg" },
+      { name: "Yeojin", img: "https://i.pinimg.com/736x/89/a0/83/89a083f4a55b4362df7244bf17d8d53b.jpg" }
+
 
 
 
