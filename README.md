@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Bias Sorter</title>
+  <title>Ultimate Kpop Sorter</title>
   <style>
-    body { font-family: sans-serif; text-align: center; background: #f4f4f9; padding: 20px; }
+    body { font-family: sans-serif; text-align: center; background: #99f7d5; padding: 20px; }
     .battle-box { display: flex; justify-content: center; gap: 20px; margin: 30px auto; max-width: 600px; }
     .card {
       background: white; border: 2px solid #ddd; border-radius: 10px; padding: 15px;
@@ -22,7 +22,7 @@
 
   <h1>Bias Sorter</h1>
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: aespa, EXO, H2H, NCT, Red Velvet. can you tell i'm a stan lol </p>
+  <p> current groups: aespa, EXO, H2H, NCT, Red Velvet. can you tell i'm an sm stan lol </p>
   <p id="progress">Battle #1</p>
 
   <div id="battle-area" class="battle-box">
@@ -83,7 +83,13 @@
       { name: "Yushi (NCT)", img: "https://i.pinimg.com/736x/9b/5d/c6/9b5dc6daa2c9cf4a7b183e7269ac622d.jpg" },
       { name: "Jaehee (NCT)", img: "https://i.pinimg.com/736x/dd/87/dd/dd87ddab9776cc3ea409182704e7c6f6.jpg" },
       { name: "Ryo (NCT)", img: "https://i.pinimg.com/736x/dc/58/b1/dc58b1ee227972386feb4f1641406a86.jpg" },
-      { name: "Sakuya (NCT)", img: "https://i.pinimg.com/736x/6f/8a/44/6f8a44dcef04ea49dd97df62cbb0a299.jpg" }
+      { name: "Sakuya (NCT)", img: "https://i.pinimg.com/736x/6f/8a/44/6f8a44dcef04ea49dd97df62cbb0a299.jpg" },
+      { name: "Irene (Red Velvet)", img: "https://i.pinimg.com/736x/18/75/0d/18750db6fbd489c2556204eca134ffac.jpg" },
+      { name: "Seulgi (Red Velvet)", img: "https://i.pinimg.com/1200x/af/06/c3/af06c3211aaaea900857afcc1febcd64.jpg" },
+      { name: "Wendy (Red Velvet)", img: "https://i.pinimg.com/736x/19/96/13/19961383f7b5d797352bf57442cab0f4.jpg" },
+      { name: "Joy (Red Velvet)", img: "https://i.pinimg.com/736x/30/da/a3/30daa37017fceaa73dd948922a507c58.jpg" },
+      { name: "Yeri (Red Velvet)", img: "https://i.pinimg.com/1200x/42/6d/91/426d91dd00adebfdc419a3e59c1f6b46.jpg" }
+
 
 
 
