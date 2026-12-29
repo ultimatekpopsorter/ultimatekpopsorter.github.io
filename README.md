@@ -10,7 +10,7 @@
       background: white; border: 2px solid #ddd; border-radius: 10px; padding: 15px;
       width: 200px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
-    .card:hover { border-colour: #6c5ce7; transform: translateY(-3px); }
+    .card:hover { border-colour: #99f7d5; transform: translateY(-3px); }
     .card img { width: 150px; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
     .controls button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
     table { margin: 20px auto; border-collapse: collapse; width: 350px; background: #99f7d5; }
