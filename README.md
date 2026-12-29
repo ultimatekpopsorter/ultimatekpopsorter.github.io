@@ -22,7 +22,7 @@
 
   <h1>Bias Sorter</h1>
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: aespa, EXO, NCT, Red Velvet. can you tell i'm a stan lol </p>
+  <p> current groups: aespa, EXO, H2H, NCT, Red Velvet. can you tell i'm a stan lol </p>
   <p id="progress">Battle #1</p>
 
   <div id="battle-area" class="battle-box">
@@ -60,7 +60,47 @@
       { name: "Juun (Hearts2Hearts)", img: "https://i.pinimg.com/736x/0c/cf/e8/0ccfe8030f61fbfab05e375b1c648e84.jpg" },
       { name: "A-na (Hearts2Hearts)", img: "https://i.pinimg.com/736x/2e/13/db/2e13dbf08803d761a2bd68a9cbe755e8.jpg" },
       { name: "Ian (Hearts2Hearts)", img: "https://i.pinimg.com/736x/5e/5e/d2/5e5ed2bd14a8cefddc429c65b7f0e686.jpg" },
-      { name: "Ye-on (Hearts2Hearts)", img: "https://i.pinimg.com/736x/24/57/c4/2457c4bdd003932fe35c4ada213cf658.jpg" }
+      { name: "Ye-on (Hearts2Hearts)", img: "https://i.pinimg.com/736x/24/57/c4/2457c4bdd003932fe35c4ada213cf658.jpg" },
+      { name: "Taeyong (NCT)", img: "https://i.pinimg.com/1200x/ca/4c/ff/ca4cff27bbc71191dfe0c43fd961c98a.jpg" },
+      { name: "Johnny (NCT)", img: "https://i.pinimg.com/736x/01/df/34/01df349c4c1d17b7f82856436753092e.jpg" },
+      { name: "Yuta (NCT)", img: "https://i.pinimg.com/736x/a1/08/c9/a108c904bc9cabf297fe5a9be69c9ef9.jpg" },
+      { name: "Doyoung (NCT)", img: "https://i.pinimg.com/736x/dc/b9/22/dcb922c029f0d9e2c6cc3142bce54abb.jpg" },
+      { name: "Kun (NCT)", img: "https://i.pinimg.com/736x/5d/d6/c1/5dd6c131865cfe37fc91ceec76586d6d.jpg" },
+      { name: "Ten (NCT)", img: "https://i.pinimg.com/736x/8a/7a/20/8a7a2060b1bb3da4cda885dc147e172f.jpg" },
+      { name: "Jaehyun (NCT)", img: "https://i.pinimg.com/1200x/ae/5b/4b/ae5b4b7ef836fd01b13efb2b1e8feb01.jpg" },
+      { name: "Jungwoo (NCT)", img: "https://i.pinimg.com/736x/2d/2f/55/2d2f55c6910af303e6784a3273f6d8f6.jpg" },
+      { name: "Xiaojun (NCT)", img: "https://i.pinimg.com/1200x/e0/12/84/e0128454107a4cdff79b7f52eb0fe68e.jpg" },
+      { name: "Hendery (NCT)", img: "https://i.pinimg.com/1200x/66/a8/bd/66a8bd35cbf3566c04e513fde89f3132.jpg" },
+      { name: "Renjun (NCT)", img: "https://i.pinimg.com/736x/99/6e/a2/996ea227edeacdbd154befb365202a19.jpg" },
+      { name: "Jeno (NCT)", img: "https://i.pinimg.com/736x/9f/4d/cc/9f4dcc09ea8d31b4283c4ebf975fe350.jpg" },
+      { name: "Haechan (NCT)", img: "https://i.pinimg.com/736x/7c/e8/dc/7ce8dc66ea73a44ec318bfadb7042a61.jpg" },
+      { name: "Jaemin (NCT)", img: "https://i.pinimg.com/736x/a1/e9/f2/a1e9f2a4c0f580d2041bb02a5c8ee159.jpg" },
+      { name: "Yangyang (NCT)", img: "https://i.pinimg.com/736x/27/01/e2/2701e2046764438c32423a3ecc1ee87c.jpg" },
+      { name: "Chenle (NCT)", img: "https://i.pinimg.com/1200x/85/bd/30/85bd30beecd16c021a668c0bbb729a9b.jpg" },
+      { name: "Jisung (NCT)", img: "https://i.pinimg.com/736x/91/f3/f9/91f3f939231c00fd5e91297529b4f4fa.jpg" },
+      { name: "Sion (NCT)", img: "https://i.pinimg.com/736x/6a/6d/f8/6a6df8a86acf78fe65c1afc3a9ad48b9.jpg" },
+      { name: "Riku (NCT)", img: "https://i.pinimg.com/736x/84/d7/7d/84d77d462f0336f6618983829c01973e.jpg" },
+      { name: "Yushi (NCT)", img: "https://i.pinimg.com/736x/9b/5d/c6/9b5dc6daa2c9cf4a7b183e7269ac622d.jpg" },
+      { name: "Jaehee (NCT)", img: "https://i.pinimg.com/736x/dd/87/dd/dd87ddab9776cc3ea409182704e7c6f6.jpg" },
+      { name: "Ryo (NCT)", img: "https://i.pinimg.com/736x/dc/58/b1/dc58b1ee227972386feb4f1641406a86.jpg" },
+      { name: "Sakuya (NCT)", img: "https://i.pinimg.com/736x/6f/8a/44/6f8a44dcef04ea49dd97df62cbb0a299.jpg" }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
