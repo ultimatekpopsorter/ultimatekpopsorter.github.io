@@ -21,6 +21,8 @@
 <body>
 
   <h1>Bias Sorter</h1>
+  <p> i cannot code for shit so this is gonna take a while for me to finish </p>
+  <p> current groups: aespa, EXO, NCT, Red Velvet. can you tell i'm a stan lol </p>
   <p id="progress">Battle #1</p>
 
   <div id="battle-area" class="battle-box">
@@ -40,9 +42,9 @@
     const items = [
       { name: "Karina (aespa)", img: "https://placeholder.com" },
       { name: "Giselle (aespa)", img: "https://placeholder.com" },
-      { name: "Option 3", img: "https://placeholder.com" },
-      { name: "Option 4", img: "https://placeholder.com" },
-      { name: "Option 5", img: "https://placeholder.com" }
+      { name: "Winter (aespa)", img: "https://placeholder.com" },
+      { name: "Ningning (aespa)", img: "https://placeholder.com" },
+      { name: "Baekhyun (EXO)", img: "https://placeholder.com" }
     ];
 
     // 2. SORTING STATE & HISTORY FOR UNDO
