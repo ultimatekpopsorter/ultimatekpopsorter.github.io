@@ -87,7 +87,26 @@
       { name: "Seulgi (Red Velvet)", img: "https://i.pinimg.com/1200x/af/06/c3/af06c3211aaaea900857afcc1febcd64.jpg" },
       { name: "Wendy (Red Velvet)", img: "https://i.pinimg.com/736x/19/96/13/19961383f7b5d797352bf57442cab0f4.jpg" },
       { name: "Joy (Red Velvet)", img: "https://i.pinimg.com/736x/30/da/a3/30daa37017fceaa73dd948922a507c58.jpg" },
-      { name: "Yeri (Red Velvet)", img: "https://i.pinimg.com/1200x/42/6d/91/426d91dd00adebfdc419a3e59c1f6b46.jpg" }
+      { name: "Yeri (Red Velvet)", img: "https://i.pinimg.com/1200x/42/6d/91/426d91dd00adebfdc419a3e59c1f6b46.jpg" },
+      { name: "Shotaro (Riize)", img: "https://i.pinimg.com/736x/de/f4/a5/def4a5ee977b6dbf7322e4b57a5ed4b9.jpg" },
+      { name: "Sungchan (Riize)", img: "https://i.pinimg.com/736x/26/58/11/26581129ce3d86156eca42fc0de4033e.jpg" },
+      { name: "Wonbin (Riize)", img: "https://i.pinimg.com/736x/e8/35/1f/e8351f86986c3e43a385c428f90e239a.jpg" },
+      { name: "Eunseok (Riize)", img: "https://i.pinimg.com/736x/33/b6/41/33b64111ae7cb34fdd4938034292677e.jpg" },
+      { name: "Sohee (Riize)", img: "https://i.pinimg.com/736x/80/12/b8/8012b88e1d35fd41c062c6ef53277e40.jpg" },
+      { name: "Anton (Riize)", img: "https://i.pinimg.com/736x/44/2c/7f/442c7fc9d1c0c0f9d10fbf416ba4aaa8.jpg" },
+      { name: "BoA)", img: "https://i.pinimg.com/736x/cc/d5/cb/ccd5cb9689ff61914aea9a65ea8eb764.jpg" },
+      { name: "Xnghan", img: "https://i.pinimg.com/736x/37/92/6e/37926e86528490ce1a9d81314ce33915.jpg" },
+      { name: "Winwin", img: "https://i.pinimg.com/736x/cd/dc/7f/cddc7fa1e886c564b563fc0cbed42603.jpg" },
+      { name: "Onew (SHINee)", img: "https://i.pinimg.com/736x/f4/8e/86/f48e8607de40a4be329b2004ef5e3119.jpg" },
+      { name: "Jonghyun (SHINee)", img: "https://i.pinimg.com/736x/b4/b6/c1/b4b6c19429512084fd87f97f9a82f6e6.jpg" },
+      { name: "Key (SHINee)", img: "https://i.pinimg.com/736x/fc/a5/0a/fca50a1502f2a5a849b39a332221a2d3.jpg" },
+      { name: "Minho (SHINee)", img: "https://i.pinimg.com/736x/88/13/11/88131128c7bae0433fcea335494bbf33.jpg" },
+      { name: "Taemin (SHINee)", img: "https://i.pinimg.com/736x/aa/fb/9c/aafb9cc06fdd4c2cfdcc4cf7c620d797.jpg" }
+
+
+
+
+
 
 
 
