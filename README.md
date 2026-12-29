@@ -38,8 +38,8 @@
   <script>
     // 1. CUSTOMIZE YOUR ITEMS HERE
     const items = [
-      { name: "Option 1", img: "https://placeholder.com" },
-      { name: "Option 2", img: "https://placeholder.com" },
+      { name: "Karina (aespa)", img: "https://placeholder.com" },
+      { name: "Giselle (aespa)", img: "https://placeholder.com" },
       { name: "Option 3", img: "https://placeholder.com" },
       { name: "Option 4", img: "https://placeholder.com" },
       { name: "Option 5", img: "https://placeholder.com" }
