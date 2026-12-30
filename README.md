@@ -1,78 +1,218 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Ultimate Kpop Sorter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Bias Sorter</title>
   <style>
-    body { font-family: sans-serif; text-align: center; background: #99f7d5; padding: 20px; }
-    .battle-box { display: flex; justify-content: center; gap: 20px; margin: 30px auto; max-width: 600px; }
-    .card {
-      background: white; border: 2px solid #ddd; border-radius: 10px; padding: 15px;
-      width: 200px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --card-hover: #2a2a2a;
+      --accent: #bb86fc;
+      --text: #ffffff;
+      --muted: #a0a0a0;
     }
-    .card:hover { border-colour: #99f7d5; transform: translateY(-3px); }
-    .card img { width: 150px; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-    .controls button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
-    table { margin: 20px auto; border-collapse: collapse; width: 350px; background: #99f7d5; }
-    th, td { border: 1px solid #ddd; padding: 10px; }
-    th { background: #99f7d5; colour: #99f7d5; }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 { margin-bottom: 5px; text-align: center; }
+    p.subtitle { color: var(--muted); margin-top: 0; margin-bottom: 20px; text-align: center; }
+
+    /* Progress Bar */
+    .progress-container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border-radius: 10px;
+      height: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    /* Battle Arena */
+    .arena {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: stretch;
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+    .card {
+      flex: 1;
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .card img {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #2c2c2c;
+    }
+    .card .name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #333;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--card-hover); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Results Table */
+    #results {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .result-row {
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 15px;
+      border-radius: 10px;
+      gap: 15px;
+    }
+    .rank {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--accent);
+      width: 35px;
+    }
+    .result-row img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .result-name { font-size: 1.1rem; font-weight: 500; }
+
+    @media (max-width: 500px) {
+      .arena { gap: 10px; }
+      .card { padding: 10px; }
+      .card .name { font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
 
-  <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: sm groups completed, adding loona and then hybe groups </p>
-  <p> known issues: the idgaf button doesnt work how it should? like it still </p> 
-  <p> works in the sense that it does tie your results but it doesnt combine the </p>
-  <p> tied results the way that other sorters do </p> 
-  <p id="progress">Match #1</p>
+  <h1>Bias Sorter</h1>
+  <p class="subtitle">Click the character you prefer</p>
 
-  <div id="battle-area" class="battle-box">
-    <div class="card" id="left-card" onclick="pick('left')"></div>
-    <div class="card" id="right-card" onclick="pick('right')"></div>
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">Battle #1 — 0% sorted</div>
+
+  <div class="arena" id="arena">
+    <div class="card" id="leftCard" onclick="pick('left')">
+      <img id="leftImg" src="" alt="">
+      <div class="name" id="leftName"></div>
+    </div>
+    <div class="card" id="rightCard" onclick="pick('right')">
+      <img id="rightImg" src="" alt="">
+      <div class="name" id="rightName"></div>
+    </div>
   </div>
 
   <div class="controls" id="controls">
-    <button onclick="pick('tie')">idgaf</button>
-    <button id="undo-btn" onclick="undo()" disabled>undo</button>
+    <button onclick="pick('tie')">Tie / I like both</button>
+    <button id="undoBtn" onclick="undo()" disabled>Undo</button>
   </div>
 
   <div id="results"></div>
 
   <script>
-
-    const items = [
-      { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
-      { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
-      { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/4e/4e/88/4e4e88adb8ef92742a855e3813210b6e.jpg" },
-      { name: "Ningning (aespa)", img: "https://i.pinimg.com/736x/52/13/1f/52131ff1caf53b872582c9f45e2d8dc7.jpg" },
-      { name: "Haseul (artms)", img: "https://i.pinimg.com/736x/df/19/0c/df190c74795853907a3c9ab7f2b5612d.jpg" },
-      { name: "Jinsoul (artms)", img: "https://i.pinimg.com/736x/3b/d8/10/3bd810c50783f72a469bf5756c064184.jpg" },
-      { name: "Kim Lip (artms)", img: "https://i.pinimg.com/736x/6a/02/97/6a0297cceb8aa6b9907336fa5c6cff57.jpg" },
-      { name: "Heejin (artms)", img: "https://i.pinimg.com/736x/ba/d6/87/bad687d36718e036829cf42304c9a4ae.jpg" },
-      { name: "Choerry (artms)", img: "https://i.pinimg.com/736x/e8/fb/a6/e8fba67d4f80b57744a92869df62dcf0.jpg" },
-      { name: "Jay (ENHYPEN)", img: "https://i.pinimg.com/736x/66/96/60/66966071d0c0382362aac20c670d756b.jpg" },
-      { name: "Sunghoon (ENHYPEN)", img: "https://i.pinimg.com/736x/9e/3b/18/9e3b1804af050f3006b515b3b278564d.jpg" },
-      { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
-      { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
-      { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
-      { name: "D.O (EXO)", img: "https://i.pinimg.com/1200x/f9/d8/3c/f9d83ca414ef02cf3983de6c2a53efa9.jpg" },
-      { name: "Kai (EXO)", img: "https://i.pinimg.com/736x/80/75/e0/8075e08788c3a04afd004608d01e6044.jpg" },
-      { name: "Lay (EXO)", img: "https://i.pinimg.com/736x/ed/9e/53/ed9e53cfeebfa7ce998dfc0ac6b191c0.jpg" },
-      { name: "Sehun (EXO)", img: "https://i.pinimg.com/736x/08/fb/82/08fb82fb3d337682adbfb79b3535abe2.jpg" },
-      { name: "Suho (EXO)", img: "https://i.pinimg.com/736x/b0/24/e0/b024e0d3c6d62c78ba3e6650ca143076.jpg" },
-      { name: "Xiumin (EXO)", img: "https://i.pinimg.com/736x/3c/71/ed/3c71ed6368535bfab08ea56c0a77a4e5.jpg" },
-      { name: "Taeyeon (SNSD)", img: "https://i.pinimg.com/736x/7b/78/04/7b780416b60f1ea7f2b49f87056d3cda.jpg" },
-      { name: "Tiffany (SNSD)", img: "https://i.pinimg.com/1200x/46/a9/b4/46a9b4f0d35d90e5069039b39305e3e6.jpg" },
-      { name: "Sooyoung (SNSD)", img: "https://i.pinimg.com/736x/bc/72/45/bc7245f0313e1cb07286708d78b6647b.jpg" },
-      { name: "Sunny (SNSD)", img: "https://i.pinimg.com/736x/7c/ae/51/7cae51ca208721d3571451b1107a33b4.jpg" },
-      { name: "Seohyun (SNSD)", img: "https://i.pinimg.com/736x/2b/f4/b0/2bf4b0a5216ae61c17cf5c278ca02784.jpg" },
-      { name: "Yuri (SNSD)", img: "https://i.pinimg.com/736x/a5/1c/e3/a51ce353ef03423013f00c9b419349c7.jpg" },
-      { name: "Yoona (SNSD)", img: "https://i.pinimg.com/736x/df/14/f6/df14f645cd003f9cd729d49f47910d66.jpg" },
-      { name: "Hyoyeon (SNSD)", img: "https://i.pinimg.com/736x/64/9d/19/649d1901353af4e726148121d11bc5b5.jpg" },
-      { name: "Jiwoo (Hearts2Hearts)", img: "https://i.pinimg.com/736x/60/24/76/602476a5fff340c925ff11b1486f95e3.jpg" },
-      { name: "Carmen (Hearts2Hearts)", img: "https://i.pinimg.com/736x/01/f6/17/01f617ad192ab47bc2d165879eafe651.jpg" },
-      { name: "Stella (Hearts2Hearts)", img: "https://i.pinimg.com/736x/33/17/a5/3317a52915fd078e9bfbd2067e083d01.jpg" },
+ 
+    const characters = [
+      
+    { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
+    { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
+    { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/4e/4e/88/4e4e88adb8ef92742a855e3813210b6e.jpg" },
+    { name: "Ningning (aespa)", img: "https://i.pinimg.com/736x/52/13/1f/52131ff1caf53b872582c9f45e2d8dc7.jpg" },
+    { name: "Haseul (artms)", img: "https://i.pinimg.com/736x/df/19/0c/df190c74795853907a3c9ab7f2b5612d.jpg" },
+    { name: "Jinsoul (artms)", img: "https://i.pinimg.com/736x/3b/d8/10/3bd810c50783f72a469bf5756c064184.jpg" },
+    { name: "Kim Lip (artms)", img: "https://i.pinimg.com/736x/6a/02/97/6a0297cceb8aa6b9907336fa5c6cff57.jpg" },
+    { name: "Heejin (artms)", img: "https://i.pinimg.com/736x/ba/d6/87/bad687d36718e036829cf42304c9a4ae.jpg" },
+    { name: "Choerry (artms)", img: "https://i.pinimg.com/736x/e8/fb/a6/e8fba67d4f80b57744a92869df62dcf0.jpg" },
+    { name: "Jay (ENHYPEN)", img: "https://i.pinimg.com/736x/66/96/60/66966071d0c0382362aac20c670d756b.jpg" },
+    { name: "Sunghoon (ENHYPEN)", img: "https://i.pinimg.com/736x/9e/3b/18/9e3b1804af050f3006b515b3b278564d.jpg" },
+    { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
+    { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
+    { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
+    { name: "D.O (EXO)", img: "https://i.pinimg.com/1200x/f9/d8/3c/f9d83ca414ef02cf3983de6c2a53efa9.jpg" },
+    { name: "Kai (EXO)", img: "https://i.pinimg.com/736x/80/75/e0/8075e08788c3a04afd004608d01e6044.jpg" },
+    { name: "Lay (EXO)", img: "https://i.pinimg.com/736x/ed/9e/53/ed9e53cfeebfa7ce998dfc0ac6b191c0.jpg" },
+    { name: "Sehun (EXO)", img: "https://i.pinimg.com/736x/08/fb/82/08fb82fb3d337682adbfb79b3535abe2.jpg" },
+    { name: "Suho (EXO)", img: "https://i.pinimg.com/736x/b0/24/e0/b024e0d3c6d62c78ba3e6650ca143076.jpg" },
+    { name: "Xiumin (EXO)", img: "https://i.pinimg.com/736x/3c/71/ed/3c71ed6368535bfab08ea56c0a77a4e5.jpg" },
+    { name: "Taeyeon (SNSD)", img: "https://i.pinimg.com/736x/7b/78/04/7b780416b60f1ea7f2b49f87056d3cda.jpg" },
+    { name: "Tiffany (SNSD)", img: "https://i.pinimg.com/1200x/46/a9/b4/46a9b4f0d35d90e5069039b39305e3e6.jpg" },
+    { name: "Sooyoung (SNSD)", img: "https://i.pinimg.com/736x/bc/72/45/bc7245f0313e1cb07286708d78b6647b.jpg" },
+    { name: "Sunny (SNSD)", img: "https://i.pinimg.com/736x/7c/ae/51/7cae51ca208721d3571451b1107a33b4.jpg" },
+    { name: "Seohyun (SNSD)", img: "https://i.pinimg.com/736x/2b/f4/b0/2bf4b0a5216ae61c17cf5c278ca02784.jpg" },
+    { name: "Yuri (SNSD)", img: "https://i.pinimg.com/736x/a5/1c/e3/a51ce353ef03423013f00c9b419349c7.jpg" },
+    { name: "Yoona (SNSD)", img: "https://i.pinimg.com/736x/df/14/f6/df14f645cd003f9cd729d49f47910d66.jpg" },
+    { name: "Hyoyeon (SNSD)", img: "https://i.pinimg.com/736x/64/9d/19/649d1901353af4e726148121d11bc5b5.jpg" },
+    { name: "Jiwoo (Hearts2Hearts)", img: "https://i.pinimg.com/736x/60/24/76/602476a5fff340c925ff11b1486f95e3.jpg" },
+    { name: "Carmen (Hearts2Hearts)", img: "https://i.pinimg.com/736x/01/f6/17/01f617ad192ab47bc2d165879eafe651.jpg" },
+    { name: "Stella (Hearts2Hearts)", img: "https://i.pinimg.com/736x/33/17/a5/3317a52915fd078e9bfbd2067e083d01.jpg" },
       { name: "Yuha (Hearts2Hearts)", img: "https://i.pinimg.com/1200x/a6/c6/f8/a6c6f8c52d0b88554071df8aefdbb778.jpg" },
       { name: "Juun (Hearts2Hearts)", img: "https://i.pinimg.com/736x/0c/cf/e8/0ccfe8030f61fbfab05e375b1c648e84.jpg" },
       { name: "A-na (Hearts2Hearts)", img: "https://i.pinimg.com/736x/2e/13/db/2e13dbf08803d761a2bd68a9cbe755e8.jpg" },
@@ -151,6 +291,179 @@
       { name: "Beomgyu (TOMORROW X TOGETHER)", img: "https://i.pinimg.com/736x/7e/74/06/7e7406604650bdb137e7a5383cabbb4c.jpg" },
       { name: "Yves", img: "https://i.pinimg.com/736x/9c/bc/47/9cbc476ab1f8cb1f10cc8d420ff26ce8.jpg" },
       { name: "Yeojin", img: "https://i.pinimg.com/736x/89/a0/83/89a083f4a55b4362df7244bf17d8d53b.jpg" }
+
+
+    ];
+
+    // ==========================================
+    // 2. MERGE-SORT ENGINE (NO NEED TO EDIT)
+    // ==========================================
+    let list = [];
+    let parent = [];
+    let equal = [];
+    let cmp1 = 0, cmp2 = 0;
+    let head1 = 0, head2 = 0;
+    let rec = [];
+    let nrec = 0;
+    let totalSize = 0;
+    let finishSize = 0;
+    let battleNum = 1;
+    let history = [];
+
+    function init() {
+      // Shuffle characters initially so matchups feel fresh
+      const shuffled = characters
+        .map((c, idx) => ({ ...c, origIdx: idx, sort: Math.random() }))
+        .sort((a, b) => a.sort - b.sort);
+
+      characters.length = 0;
+      shuffled.forEach(c => characters.push({ name: c.name, img: c.img }));
+
+      let n = 0;
+      list[n] = characters.map((_, i) => i);
+      parent[n] = -1;
+      totalSize = 0;
+      n++;
+
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].length >= 2) {
+          let mid = Math.ceil(list[i].length / 2);
+          list[n] = list[i].slice(0, mid);
+          totalSize += list[n].length;
+          parent[n] = i;
+          n++;
+
+          list[n] = list[i].slice(mid);
+          totalSize += list[n].length;
+          parent[n] = i;
+          n++;
+        }
+      }
+
+      equal = new Array(characters.length + 1).fill(-1);
+      cmp1 = list.length - 2;
+      cmp2 = list.length - 1;
+      head1 = 0;
+      head2 = 0;
+      rec = [];
+      nrec = 0;
+      finishSize = 0;
+
+      renderBattle();
+    }
+
+    function saveState() {
+      history.push(JSON.stringify({
+        list, parent, equal, cmp1, cmp2, head1, head2, rec, nrec, finishSize, battleNum
+      }));
+      document.getElementById("undoBtn").disabled = false;
+    }
+
+    function undo() {
+      if (history.length === 0) return;
+      const prev = JSON.parse(history.pop());
+      list = prev.list;
+      parent = prev.parent;
+      equal = prev.equal;
+      cmp1 = prev.cmp1;
+      cmp2 = prev.cmp2;
+      head1 = prev.head1;
+      head2 = prev.head2;
+      rec = prev.rec;
+      nrec = prev.nrec;
+      finishSize = prev.finishSize;
+      battleNum = prev.battleNum;
+
+      if (history.length === 0) document.getElementById("undoBtn").disabled = true;
+      renderBattle();
+    }
+
+    function pick(choice) {
+      saveState();
+
+      if (choice === 'left') {
+        rec[nrec++] = list[cmp1][head1++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+      } else if (choice === 'right') {
+        rec[nrec++] = list[cmp2][head2++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      } else if (choice === 'tie') {
+        rec[nrec++] = list[cmp1][head1++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+        equal[rec[nrec - 1]] = list[cmp2][head2];
+        rec[nrec++] = list[cmp2][head2++];
+        finishSize++;
+        while (equal[rec[nrec - 1]] !== -1) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      }
+
+      // Flush remaining items if one sublist finishes
+      if (head1 < list[cmp1].length && head2 === list[cmp2].length) {
+        while (head1 < list[cmp1].length) {
+          rec[nrec++] = list[cmp1][head1++];
+          finishSize++;
+        }
+      } else if (head1 === list[cmp1].length && head2 < list[cmp2].length) {
+        while (head2 < list[cmp2].length) {
+          rec[nrec++] = list[cmp2][head2++];
+          finishSize++;
+        }
+      }
+
+      // Move up the merge tree when both sublists are merged
+      if (head1 === list[cmp1].length && head2 === list[cmp2].length) {
+        for (let i = 0; i < list[cmp1].length + list[cmp2].length; i++) {
+          list[parent[cmp1]][i] = rec[i];
+        }
+        list.pop();
+        list.pop();
+        cmp1 -= 2;
+        cmp2 -= 2;
+        head1 = 0;
+        head2 = 0;
+        rec = [];
+        nrec = 0;
+      }
+
+      battleNum++;
+
+      if (cmp1 < 0) {
+        showResults();
+      } else {
+        renderBattle();
+      }
+    }
+
+    function renderBattle() {
+      const leftChar = characters[list[cmp1][head1]];
+      const rightChar = characters[list[cmp2][head2]];
+
+      document.getElementById("leftImg").src = leftChar.img;
+      document.getElementById("leftName").textContent = leftChar.name;
+
+      document.getElementById("rightImg").src = rightChar.img;
+      document.getElementById("rightName").textContent = rightChar.name;
+
+      const pct = Math.floor((finishSize * 100) / totalSize);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `Battle #${battleNum} — ${pct}% sorted`;
+    }
+
+    function showResults() {
 
 
 
