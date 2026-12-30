@@ -1,46 +1,190 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Ultimate Kpop Sorter</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bias Sorter</title>
   <style>
-    body { font-family: sans-serif; text-align: center; background: #99f7d5; padding: 20px; }
-    .battle-box { display: flex; justify-content: center; gap: 20px; margin: 30px auto; max-width: 600px; }
-    .card {
-      background: white; border: 2px solid #ddd; border-radius: 10px; padding: 15px;
-      width: 200px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
-    .card:hover { border-colour: #99f7d5; transform: translateY(-3px); }
-    .card img { width: 150px; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-    .controls button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
-    table { margin: 20px auto; border-collapse: collapse; width: 350px; background: #99f7d5; }
-    th, td { border: 1px solid #ddd; padding: 10px; }
-    th { background: #99f7d5; colour: #99f7d5; }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { max-width: 720px; width: 100%; text-align: center; }
+    h1 { margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-text { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+
+    /* Battle Arena */
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+    .card img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #e2e8f0;
+    }
+    .card-name { font-weight: 700; font-size: 1.1rem; }
+
+    .middle-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) { background: #f1f5f9; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+
+    /* Results Table */
+    .results {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .result-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .result-row:last-child { border-bottom: none; }
+    .rank-badge {
+      font-weight: 800;
+      width: 36px;
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .result-row img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .result-name { font-weight: 600; font-size: 1.05rem; }
+
+    @media (max-width: 600px) {
+      .arena { grid-template-columns: 1fr; }
+      .middle-controls { flex-direction: row; justify-content: center; }
+    }
   </style>
 </head>
 <body>
+  <div class="container">
+    <h1>Bias Sorter</h1>
+    <p class="subtitle">Pick who you prefer in each matchup to generate your ranked list.</p>
 
-  <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: sm groups completed, adding loona and then hybe groups </p>
-  <p> known issues: the idgaf button doesnt work how it should? like it still </p> 
-  <p> works in the sense that it does tie your results but it doesnt combine the </p>
-  <p> tied results the way that other sorters do </p> 
-  <p id="progress">Match #1</p>
+    <div id="sorter-ui">
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="progress-text" id="progress-text">Battle #1 — 0% sorted</div>
 
-  <div id="battle-area" class="battle-box">
-    <div class="card" id="left-card" onclick="pick('left')"></div>
-    <div class="card" id="right-card" onclick="pick('right')"></div>
+      <div class="arena">
+        <div class="card" id="left-card" onclick="pick('left')">
+          <img id="left-img" src="" alt="" />
+          <div class="card-name" id="left-name"></div>
+        </div>
+
+        <div class="middle-controls">
+          <button onclick="pick('tie')">Tie</button>
+          <button id="undo-btn" onclick="undo()" disabled>Undo</button>
+          <button onclick="initSorter()">Restart</button>
+        </div>
+
+        <div class="card" id="right-card" onclick="pick('right')">
+          <img id="right-img" src="" alt="" />
+          <div class="card-name" id="right-name"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results" id="results-ui">
+      <h2 style="margin-top:0;">Your Final Ranking</h2>
+      <div id="results-list"></div>
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="primary" onclick="initSorter()">Sort Again</button>
+      </div>
+    </div>
   </div>
-
-  <div class="controls" id="controls">
-    <button onclick="pick('tie')">idgaf</button>
-    <button id="undo-btn" onclick="undo()" disabled>undo</button>
-  </div>
-
-  <div id="results"></div>
 
   <script>
-
-    const items = [
+    // 1. CUSTOMIZE YOUR ITEMS HERE (Replace names and image URLs)
+    const ITEMS = [
       { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
       { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
       { name: "Winter (aespa)", img: "https://i.pinimg.com/1200x/4e/4e/88/4e4e88adb8ef92742a855e3813210b6e.jpg" },
@@ -152,139 +296,161 @@
       { name: "Yeojin", img: "https://i.pinimg.com/736x/89/a0/83/89a083f4a55b4362df7244bf17d8d53b.jpg" }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     ];
 
-    //  SORTING STATE & HISTORY FOR UNDO
+    let state = {};
+    let historyStack = [];
 
-        
-function shuffleArray(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-}
-    
-    let state = {
-      sublists: items.map(item => [item]), // Each item starts as a list of 1
-      leftList: [],
-      rightList: [],
-      merged: [],
-      battleCount: 1
-    };
-    let history = [];
-
-    function nextPair() {
-      // If currently merging two lists and both still have items, show next comparison
-      if (state.leftList.length > 0 && state.rightList.length > 0) {
-        renderBattle();
-        return;
+    // Fisher-Yates Shuffle for unbiased randomization
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-
-      // Finish merging if one list ran out
-      state.merged.push(...state.leftList, ...state.rightList);
-      if (state.merged.length > 0) {
-        state.sublists.push(state.merged);
-        state.merged = [];
-        state.leftList = [];
-        state.rightList = [];
-      }
-
-      // Check if sorting is complete
-      if (state.sublists.length <= 1) {
-        showResults(state.sublists[0] || []);
-        return;
-      }
-
-      // Pull the next two sublists to merge
-      state.leftList = state.sublists.shift();
-      state.rightList = state.sublists.shift();
-      renderBattle();
+      return arr;
     }
 
-    function renderBattle() {
-      document.getElementById("progress").innerText = `Battle #${state.battleCount}`;
-      const leftItem = state.leftList[0];
-      const rightItem = state.rightList[0];
+    function initSorter() {
+      const randomized = shuffle(ITEMS);
+      // Each item starts as a sorted sub-list of length 1 (grouped to handle ties)
+      const queue = randomized.map(item => [[item]]);
 
-      document.getElementById("left-card").innerHTML = `<img src="${leftItem.img}"><div><strong>${leftItem.name}</strong></div>`;
-      document.getElementById("right-card").innerHTML = `<img src="${rightItem.img}"><div><strong>${rightItem.name}</strong></div>`;
-      document.getElementById("undo-btn").disabled = history.length === 0;
+      // Estimate max comparisons for progress bar: N * ceil(log2(N))
+      const n = randomized.length;
+      const estimatedTotal = Math.max(1, Math.ceil(n * Math.log2(n)));
+
+      state = {
+        queue,           // Remaining sub-lists to merge
+        leftList: null,  // Current left sub-list being merged
+        rightList: null, // Current right sub-list being merged
+        merged: [],      // Accumulator for current merge step
+        leftIdx: 0,
+        rightIdx: 0,
+        battles: 0,
+        estimatedTotal
+      };
+
+      historyStack = [];
+      document.getElementById("sorter-ui").style.display = "block";
+      document.getElementById("results-ui").style.display = "none";
+      advanceMerge();
+    }
+
+    function advanceMerge() {
+      // If we are in the middle of merging two lists and both still have items
+      if (
+        state.leftList &&
+        state.rightList &&
+        state.leftIdx < state.leftList.length &&
+        state.rightIdx < state.rightList.length
+      ) {
+        renderMatchup();
+        return;
+      }
+
+      // Finish flushing whichever list still has remaining items
+      if (state.leftList && state.rightList) {
+        while (state.leftIdx < state.leftList.length) {
+          state.merged.push(state.leftList[state.leftIdx++]);
+        }
+        while (state.rightIdx < state.rightList.length) {
+          state.merged.push(state.rightList[state.rightIdx++]);
+        }
+        state.queue.push(state.merged);
+        state.leftList = null;
+        state.rightList = null;
+        state.merged = [];
+      }
+
+      // Check if sorting is completely finished
+      if (state.queue.length <= 1) {
+        showResults(state.queue[0] || []);
+        return;
+      }
+
+      // Pop the next two sub-lists to merge
+      state.leftList = state.queue.shift();
+      state.rightList = state.queue.shift();
+      state.merged = [];
+      state.leftIdx = 0;
+      state.rightIdx = 0;
+
+      renderMatchup();
     }
 
     function pick(choice) {
-      // Save deep copy of state before modifying so Undo works
-      history.push(JSON.parse(JSON.stringify(state)));
+      // Deep clone state to history stack before mutating (enables Undo)
+      historyStack.push(JSON.parse(JSON.stringify(state)));
+      state.battles++;
 
-      if (choice === 'left') {
-        state.merged.push(state.leftList.shift());
-      } else if (choice === 'right') {
-        state.merged.push(state.rightList.shift());
-      } else if (choice === 'tie') {
-        // Mark as tied and advance both
-        const l = state.leftList.shift();
-        const r = state.rightList.shift();
-        r.tiedWithPrev = true;
-        state.merged.push(l, r);
+      const leftGroup = state.leftList[state.leftIdx];
+      const rightGroup = state.rightList[state.rightIdx];
+
+      if (choice === "left") {
+        state.merged.push(leftGroup);
+        state.leftIdx++;
+      } else if (choice === "right") {
+        state.merged.push(rightGroup);
+        state.rightIdx++;
+      } else if (choice === "tie") {
+        // Combine tied groups into the same rank bucket
+        state.merged.push([...leftGroup, ...rightGroup]);
+        state.leftIdx++;
+        state.rightIdx++;
       }
 
-      state.battleCount++;
-      nextPair();
+      advanceMerge();
     }
 
     function undo() {
-      if (history.length === 0) return;
-      state = history.pop();
-      renderBattle();
+      if (historyStack.length === 0) return;
+      state = historyStack.pop();
+      renderMatchup();
     }
 
-    function showResults(finalList) {
-      document.getElementById("battle-area").style.display = "none";
-      document.getElementById("controls").style.display = "none";
-      document.getElementById("progress").innerText = "Sorting Complete!";
+    function renderMatchup() {
+      // Display the first item in each current rank group
+      const leftItem = state.leftList[state.leftIdx][0];
+      const rightItem = state.rightList[state.rightIdx][0];
 
-      let rank = 1;
-      let html = `<table><tr><th>Rank</th><th>Item</th></tr>`;
-      finalList.forEach((item, index) => {
-        if (index > 0 && !item.tiedWithPrev) rank = index + 1;
-        html += `<tr><td>${rank}</td><td>${item.name}</td></tr>`;
-      });
-      html += `</table>`;
-      document.getElementById("results").innerHTML = html;
+      document.getElementById("left-img").src = leftItem.img;
+      document.getElementById("left-name").textContent = leftItem.name;
+
+      document.getElementById("right-img").src = rightItem.img;
+      document.getElementById("right-name").textContent = rightItem.name;
+
+      document.getElementById("undo-btn").disabled = historyStack.length === 0;
+
+      const pct = Math.min(99, Math.round((state.battles / state.estimatedTotal) * 100));
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-text").textContent =
+        `Battle #${state.battles + 1} — ${pct}% sorted`;
     }
 
-    // Start the sorter
-    nextPair();
-  </script>
-</body>
-</html>
+    function showResults(rankedGroups) {
+      document.getElementById("sorter-ui").style.display = "none";
+      const resultsUI = document.getElementById("results-ui");
+      
+const listEl = document.getElementById("results-list");
+listEl.innerHTML = "";
+let currentRank = 1;
+rankedGroups.forEach(group => {
+group.forEach(item => {
+const row = document.createElement("div");
+row.className = "result-row";
+row.innerHTML = <div class="rank-badge">#${currentRank}</div> <img src="${item.img}" alt="${item.name}" /> <div class="result-name">${item.name}</div>;
+listEl.appendChild(row);
+});
+currentRank += group.length;
+});
+resultsUI.style.display = "block";
+}
+// Start immediately on page load
+initSorter();
 
-    // Start the sorter
-    nextPair();
   </script>
-</body>
-</html>
+  </body>
+  </html>
+
+
