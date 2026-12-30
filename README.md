@@ -40,14 +40,7 @@
   <div id="results"></div>
 
   <script>
-    
-function shuffleArray(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-}
-    
+
     const items = [
       { name: "Karina (aespa)", img: "https://i.pinimg.com/736x/5b/62/87/5b6287e4b8578e6f90a4cce24774157f.jpg" },
       { name: "Giselle (aespa)", img: "https://i.pinimg.com/736x/e0/dc/07/e0dc07367cc09eee7b7bcb62da8b2530.jpg" },
@@ -188,6 +181,15 @@ function shuffleArray(array) {
     ];
 
     //  SORTING STATE & HISTORY FOR UNDO
+
+        
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+    
     let state = {
       sublists: items.map(item => [item]), // Each item starts as a list of 1
       leftList: [],
