@@ -22,7 +22,7 @@
 <body>
 
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: sm groups completed, adding loona and then hybe groups </p>
+  <p> current groups: sm groups and loona redebuts completed. adding hybe groups. svt ✅ txt ✅ illit ✅ enhypen ✅ </p>
   <p> known issues: the idgaf button doesnt work how it should? like it still </p> 
   <p> works in the sense that it does tie your results but it doesnt combine the </p>
   <p> tied results the way that other sorters do </p> 
@@ -54,6 +54,10 @@
       { name: "Choerry (artms)", img: "https://i.pinimg.com/736x/e8/fb/a6/e8fba67d4f80b57744a92869df62dcf0.jpg" },
       { name: "Jay (ENHYPEN)", img: "https://i.pinimg.com/736x/66/96/60/66966071d0c0382362aac20c670d756b.jpg" },
       { name: "Sunghoon (ENHYPEN)", img: "https://i.pinimg.com/736x/9e/3b/18/9e3b1804af050f3006b515b3b278564d.jpg" },
+      { name: "Jungwon (ENHYPEN)", img: "https://i.pinimg.com/1200x/1a/76/d3/1a76d3089fc20302f133be5c8e0027a2.jpg" },
+      { name: "Ni-ki (ENHYPEN)", img: "https://i.pinimg.com/1200x/cb/4f/9c/cb4f9c40253bfe65dcde37c6044b0426.jpg" },
+      { name: "Jake (ENHYPEN)", img: "https://i.pinimg.com/1200x/eb/63/77/eb6377a4c1e4c59b34596bb5b69e0f8c.jpg" },
+      { name: "Sunoo (ENHYPEN)", img: "https://i.pinimg.com/1200x/0a/9e/57/0a9e57720306a68a33556300da3c14cf.jpg" },
       { name: "Baekhyun (EXO)", img: "https://i.pinimg.com/1200x/72/91/3c/72913ce4c1311ba702be9a766967c129.jpg" },
       { name: "Chanyeol (EXO)", img: "https://i.pinimg.com/736x/7f/92/e4/7f92e4189f23a10bce354df341eb9fb4.jpg" },
       { name: "Chen (EXO)", img: "https://i.pinimg.com/736x/6a/43/b5/6a43b58821f5aebdeaef78325d3d5ea0.jpg" },
