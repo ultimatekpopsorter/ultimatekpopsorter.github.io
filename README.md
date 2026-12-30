@@ -22,7 +22,7 @@
 <body>
 
   <p> i cannot code for shit so this is gonna take a while for me to finish </p>
-  <p> current groups: sm groups and loona redebuts completed. adding hybe groups. svt ✅ txt ✅ illit ✅ enhypen ✅ </p>
+  <p> current groups: sm groups and loona redebuts completed. adding hybe groups. svt ✅ txt ✅ illit ✅ enhypen ✅ le sserafim ✅ </p>
   <p> known issues: the idgaf button doesnt work how it should? like it still </p> 
   <p> works in the sense that it does tie your results but it doesnt combine the </p>
   <p> tied results the way that other sorters do </p> 
@@ -52,6 +52,13 @@
       { name: "Kim Lip (artms)", img: "https://i.pinimg.com/736x/6a/02/97/6a0297cceb8aa6b9907336fa5c6cff57.jpg" },
       { name: "Heejin (artms)", img: "https://i.pinimg.com/736x/ba/d6/87/bad687d36718e036829cf42304c9a4ae.jpg" },
       { name: "Choerry (artms)", img: "https://i.pinimg.com/736x/e8/fb/a6/e8fba67d4f80b57744a92869df62dcf0.jpg" },
+      { name: "Jin (BTS)", img: "https://i.pinimg.com/736x/72/7d/03/727d03d88b2ef1f34cae119f9b3e25aa.jpg" },
+      { name: "Suga (BTS)", img: "https://i.pinimg.com/736x/c0/0c/4f/c00c4f42fc3eeffc0a95e2fe2c413f7b.jpg" },
+      { name: "J-Hope (BTS)", img: "https://i.pinimg.com/1200x/72/31/14/7231143beb29cea0f93672e607450fe6.jpg" },
+      { name: "RM (BTS)", img: "https://i.pinimg.com/736x/a6/ab/eb/a6abebe461cd408cba8ceee11b38aa16.jpg" },
+      { name: "Jungkook (BTS)", img: "https://i.pinimg.com/736x/56/5d/7b/565d7bbfdd08b9bda6eabdbe32db7755.jpg" },
+      { name: "V (BTS)", img: "https://i.pinimg.com/736x/7e/fd/9e/7efd9e49c7ce8626f5202e720312e251.jpg" },
+      { name: "Jimin (BTS)", img: "https://i.pinimg.com/736x/c7/2b/53/c72b53c0eddc88f4cfb279b7084ddd2f.jpg" },
       { name: "Jay (ENHYPEN)", img: "https://i.pinimg.com/736x/66/96/60/66966071d0c0382362aac20c670d756b.jpg" },
       { name: "Sunghoon (ENHYPEN)", img: "https://i.pinimg.com/736x/9e/3b/18/9e3b1804af050f3006b515b3b278564d.jpg" },
       { name: "Jungwon (ENHYPEN)", img: "https://i.pinimg.com/1200x/1a/76/d3/1a76d3089fc20302f133be5c8e0027a2.jpg" },
@@ -88,6 +95,11 @@
       { name: "Moka (ILLIT)", img: "https://i.pinimg.com/736x/9e/9f/8f/9e9f8f418f73e81546a58d58023887c8.jpg" },
       { name: "Wonhee (ILLIT)", img: "https://i.pinimg.com/736x/2c/7f/76/2c7f766ab96c44315d3b583f3fc12814.jpg" },
       { name: "Minju (ILLIT)", img: "https://i.pinimg.com/736x/2f/79/81/2f7981e2e2d97e1aa2f48baf68133391.jpg" },
+      { name: "Sakura (Le Sserafim)", img: "https://i.pinimg.com/736x/5e/e4/c7/5ee4c7c8b138633007a10acdae5dc135.jpg" },
+      { name: "Eunchae (Le Sserafim)", img: "https://i.pinimg.com/1200x/1a/39/9b/1a399b4bc2218d909110ca99f2834a06.jpg" },
+      { name: "Chaewon (Le Sserafim)", img: "https://i.pinimg.com/736x/5d/c8/93/5dc893b0b9e459e5a0eb9dd19d7799ef.jpg" },
+      { name: "Kazuha (Le Sserafim)", img: "https://i.pinimg.com/736x/e9/f5/19/e9f519d0ab99c36811a386b0afc26b07.jpg" },
+      { name: "Yunjin (Le Sserafim)", img: "https://i.pinimg.com/736x/43/4f/da/434fda18ff6189e3b33c56e7421702b5.jpg" },
       { name: "Vivi (Loossemble)", img: "https://i.pinimg.com/1200x/38/ba/20/38ba2040985fa46132e181f287ce58e9.jpg" },
       { name: "Hyeju (Loossemble)", img: "https://i.pinimg.com/736x/cd/f0/d7/cdf0d77c49ab8f22d558b6f7ec1b08ee.jpg" },
       { name: "Go Won (Loossemble)", img: "https://i.pinimg.com/736x/ec/14/ac/ec14acc16958b96e2640521318101cac.jpg" },
